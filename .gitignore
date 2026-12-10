@@ -1,0 +1,15 @@
+# Entorno local
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Datos descargados y salidas pesadas
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+reports/figures/*
+!reports/figures/.gitkeep
+
+# Credenciales y configuración local
+.env
