@@ -32,3 +32,4 @@ descargar el conjunto completo se verificará:
 |---|---|---|---|
 | 2026-12-10 | Iniciar con cuatro categorías y período 2018–2025 | Equilibrar relevancia, comparabilidad y tamaño | Pendiente de validación API |
 | 2026-12-11 | Mantener 2018–2025 y usar `product_code` | La prueba confirmó campos y filtros en ambos endpoints | Listo para seleccionar códigos |
+| 2026-12-11 | No estratificar por clase de recall | El campo no está disponible junto con `product_code` en una fuente verificable | P1 y KPI 1 pasan a analizar recalls por categoría y año |

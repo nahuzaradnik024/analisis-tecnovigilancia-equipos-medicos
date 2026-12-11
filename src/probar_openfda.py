@@ -18,6 +18,7 @@ from urllib.request import urlopen
 BASE_URL = "https://api.fda.gov"
 ENDPOINTS = {
     "recalls": "/device/recall.json?limit=3",
+    "enforcement": "/device/enforcement.json?limit=3",
     "eventos": "/device/event.json?limit=3",
 }
 PRUEBAS_DE_FILTRO = {

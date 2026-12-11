@@ -38,18 +38,17 @@ hospitalaria?**
 
 ## 5. Preguntas específicas, ordenadas por importancia
 
-### P1 — Recalls y severidad regulatoria
+### P1 — Evolución de recalls
 
-¿Cómo evolucionan anualmente los recalls por categoría y clase de riesgo (I,
-II o III)?
+¿Cómo evolucionan anualmente los recalls por categoría de equipo?
 
-- **Métrica:** cantidad de recalls únicos por año, categoría y clase.
-- **Visual sugerida:** línea anual con facetas o color por clase.
+- **Métrica:** cantidad de recalls únicos por año y categoría.
+- **Visual sugerida:** línea anual por categoría.
 
 ### P2 — Duración de la resolución
 
 ¿Cuál es la mediana de días entre el inicio y el cierre de un recall, y cómo
-cambia según categoría y clase de riesgo?
+cambia según categoría?
 
 - **Métrica:** mediana y distribución de `fecha_cierre - fecha_inicio`.
 - **Regla de calidad:** excluir y cuantificar fechas faltantes, negativas o no
@@ -84,7 +83,7 @@ reportados?
 
 ## 6. KPIs que sí se informarán
 
-1. Recalls de Clase I por categoría y año.
+1. Recalls por categoría y año.
 2. Mediana de días de cierre de recalls, con cantidad de registros válidos.
 3. Porcentaje y cantidad de eventos graves reportados por categoría.
 4. Participación de los tres problemas/categorías de causa más frecuentes.

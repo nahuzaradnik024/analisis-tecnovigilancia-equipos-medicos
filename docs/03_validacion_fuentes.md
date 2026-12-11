@@ -5,13 +5,14 @@
 
 ## Resultado
 
-La prueba fue exitosa. Las dos fuentes necesarias están disponibles y los
+La prueba fue exitosa. Las dos fuentes principales están disponibles y los
 campos clave para responder P1, P2, P4 y P5 existen. La selección final de
 los códigos FDA sigue pendiente.
 
 | Fuente | Endpoint probado | Total informado en la prueba | Resultado |
 |---|---|---:|---|
 | Recalls | `/device/recall.json` | 59.989 | Disponible |
+| Enforcement | `/device/enforcement.json` | 40.740 | Disponible; no será fuente principal |
 | Eventos adversos | `/device/event.json` | 27.115.485 | Disponible |
 
 Los totales pueden cambiar porque openFDA se actualiza periódicamente. No se
@@ -21,7 +22,7 @@ interpretan como el tamaño definitivo del recorte del proyecto.
 
 | Pregunta | Dataset | Campos que se usarán | Observación |
 |---|---|---|---|
-| P1: recalls por año, categoría y clase | Recalls | `product_code`, `event_date_initiated`, `product_description`, `openfda` | La clase de riesgo se confirmará al inspeccionar el contenido de `openfda` y los códigos elegidos. |
+| P1: recalls por año y categoría | Recalls | `product_code`, `event_date_initiated`, `product_description`, `openfda.device_class` | `device_class` es la clasificación regulatoria del dispositivo, no la gravedad del recall. |
 | P2: tiempo de cierre | Recalls | `event_date_initiated`, `event_date_terminated`, `recall_status` | Hay recalls abiertos sin fecha de terminación; se excluyen del cálculo y se informan. |
 | P3: causas y problemas | Recalls / Eventos | `root_cause_description`, `reason_for_recall`, `product_problems`, `product_problem_flag` | `product_problems` es opcional; cuando no esté disponible no se inventará el problema a partir de texto. |
 | P4: perfil de eventos | Eventos | `event_type`, `date_of_event`, `date_received` | `event_type` incluye valores como `Death`, `Injury` y `Malfunction`. |
@@ -39,6 +40,16 @@ y se registrará la cantidad de dispositivos que tenía el reporte original.
 
 Se probó el rango 2018–2025 mediante `event_date_initiated` para recalls y
 `date_received` para eventos. Ambas consultas devolvieron resultados.
+
+## Corrección de alcance: clase de recall
+
+El endpoint de recalls no expuso un campo de severidad del recall (Clase I,
+II o III). El endpoint `device/enforcement` sí contiene `classification`, pero
+no contiene `product_code`, por lo que no permite el mismo recorte por
+categoría FDA de manera directa. Para no hacer un cruce inseguro entre fuentes,
+se elimina la comparación por clase de recall de P1 y del KPI correspondiente.
+Se conserva, si aporta contexto, `openfda.device_class` como clasificación
+regulatoria del dispositivo.
 
 ## Pruebas de filtros
 
