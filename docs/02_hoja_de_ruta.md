@@ -7,7 +7,7 @@ y justificación.
 | Etapa | Entregable verificable | Estado |
 |---|---|---|
 | 0. Diseño | Alcance y preguntas aprobadas | En curso |
-| 1. Prueba de fuente | Muestra guardada, campos y volumen documentados | Pendiente |
+| 1. Prueba de fuente | Muestra guardada, campos y volumen documentados | Completada el 2026-12-11 |
 | 2. Selección | `data/codigos_producto.csv` con código, categoría y evidencia | Pendiente |
 | 3. Extracción | Script, datos crudos y metadatos de descarga | Pendiente |
 | 4. Calidad | Diccionario de datos y reporte de nulos/duplicados/fechas | Pendiente |
@@ -31,3 +31,4 @@ descargar el conjunto completo se verificará:
 | Fecha | Decisión | Motivo | Impacto |
 |---|---|---|---|
 | 2026-12-10 | Iniciar con cuatro categorías y período 2018–2025 | Equilibrar relevancia, comparabilidad y tamaño | Pendiente de validación API |
+| 2026-12-11 | Mantener 2018–2025 y usar `product_code` | La prueba confirmó campos y filtros en ambos endpoints | Listo para seleccionar códigos |
