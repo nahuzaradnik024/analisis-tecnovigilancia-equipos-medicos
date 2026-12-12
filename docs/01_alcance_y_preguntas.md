@@ -20,14 +20,14 @@ sobre atención clínica ni estimar una tasa real de falla.
 | Decisión | Definición inicial | Por qué |
 |---|---|---|
 | Período | 2018-01-01 a 2025-12-31 | Permite comparar años completos y limita el volumen. |
-| Categorías | Bombas de infusión, ventiladores, desfibriladores y monitores multiparamétricos | Son equipos hospitalarios de alto impacto y clínicamente reconocibles. |
+| Categorías | FRN: bombas de infusión; CBK: ventiladores continuos de uso institucional; MKJ: desfibriladores externos automáticos no vestibles; MHX: monitores fisiológicos con alarmas | Se eligió un código FDA específico y comparable por categoría. |
 | Unidad de recalls | Registro de recall por `product_code` | El código FDA identifica una categoría regulatoria; no es un modelo individual. |
 | Unidad de eventos | Reporte adverso que contiene un dispositivo del `product_code` seleccionado | Un reporte puede incluir varios dispositivos; se conservará esa condición. |
 | Resultado | Volúmenes, distribuciones y patrones descriptivos | No se calcularán tasas de falla ni causalidad. |
 
-Las categorías y códigos concretos se confirmarán solo después de inspeccionar
-la clasificación oficial y una muestra de la API. Esta decisión queda pendiente
-para evitar elegir códigos por nombre de forma errónea.
+Los códigos se confirmaron con la clasificación oficial de la FDA y una prueba
+de volumen de la API el 2026-12-12. El detalle y las fuentes están en
+`docs/04_seleccion_codigos.md`.
 
 ## 4. Pregunta central
 

@@ -1,0 +1,5 @@
+categoria,definicion_operativa,product_code,regulation_number,device_class,fuente_fda
+Bombas de infusion,Bomba de infusion,FRN,880.5725,2,https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=FRN
+Ventiladores,Ventilador continuo de uso en establecimiento de salud,CBK,868.5895,2,https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=99
+Desfibriladores,Desfibrilador externo automatico no vestible de uso bajo prescripcion,MKJ,870.5310,3,https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=943
+Monitores multiparametricos,Monitor fisiologico de paciente con deteccion de arritmia o alarmas,MHX,870.1025,2,https://www.accessdata.fda.gov/scripts/cdrh/cfPCD/classification.cfm?ID=MHX
