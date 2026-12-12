@@ -10,7 +10,7 @@ Uso esta hoja como bitácora operativa. Marco una etapa como completada únicame
 | 1. Prueba de fuente | Muestra guardada, campos y volumen documentados | 🟢 Completada · 2026-12-11 |
 | 2. Selección | `data/codigos_producto.csv` con código, categoría y evidencia | 🟢 Completada · 2026-12-12 |
 | 3. Extracción | Script, datos crudos y metadatos de descarga | 🟢 Completada · 2026-12-12 |
-| 4. Calidad | Diccionario de datos y reporte de nulos, duplicados y fechas | 🟡 En curso |
+| 4. Calidad | Diccionario de datos y reporte de nulos, duplicados y fechas | 🟢 Completada · 2026-12-12 |
 | 5. Análisis | Notebook ejecutado, indicadores y figuras | ⚪ Pendiente |
 | 6. Comunicación | Dashboard, slides, README final y limitaciones | ⚪ Pendiente |
 
@@ -27,3 +27,4 @@ Antes de calcular indicadores, voy a definir la unidad de análisis y la regla d
 | 2026-12-11 | No voy a estratificar por clase de recall | El campo no está disponible junto con `product_code` en una fuente verificable | P1 analiza recalls por categoría y año |
 | 2026-12-12 | Fijé FRN, CBK, MKJ y MHX | La clasificación FDA y la prueba de volumen coinciden con las cuatro categorías | Dejé listo el recorte para extracción |
 | 2026-12-12 | Extraje recalls individuales y eventos agregados | El volumen de eventos crudos supera 1,7 millones | Dejé los datos locales listos para limpieza |
+| 2026-12-12 | Definí `product_res_number` como unidad de análisis | Es único en las 560 filas; `res_event_number` puede agrupar varios recalls de producto | No elimino filas por repetición de evento regulatorio |
