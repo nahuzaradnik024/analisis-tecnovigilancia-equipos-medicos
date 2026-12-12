@@ -54,14 +54,16 @@ cambia según categoría?
 - **Regla de calidad:** excluir y cuantificar fechas faltantes, negativas o no
   interpretables; un recall abierto no se tratará como cerrado.
 
-### P3 — Problemas y causas que se repiten
+### P3 — Causas de recalls y señal de problemas en eventos
 
-¿Qué causas raíz de recalls y problemas de producto de los eventos aparecen
-con más frecuencia en cada categoría?
+¿Qué causas raíz de recalls aparecen con más frecuencia en cada categoría y
+qué proporción de sus eventos indica un problema de producto?
 
-- **Métrica:** frecuencia y proporción de las cinco categorías principales.
+- **Métrica:** frecuencia de causas raíz y proporción de eventos con
+  `product_problem_flag`.
 - **Visual sugerida:** barras horizontales por categoría.
-- **Tratamiento:** se documentará toda agrupación manual de texto libre.
+- **Tratamiento:** se documentará toda agrupación manual del motivo textual
+  del recall. No se inferirán problemas específicos desde texto de eventos.
 
 ### P4 — Perfil de severidad de eventos reportados
 

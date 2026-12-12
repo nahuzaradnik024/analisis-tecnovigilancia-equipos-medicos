@@ -46,7 +46,7 @@ para estudiar fechas, causas y tiempo de cierre.
 
 Los eventos adversos suman más de 1,7 millones de registros. No se descargarán
 fila por fila: la API se consultará por código y año para obtener tablas
-agregadas de tipo de evento y, cuando exista, problema de producto. Este diseño
+agregadas de tipo de evento y el indicador de problema de producto. Este diseño
 responde las preguntas del proyecto, mantiene el dashboard liviano y evita
 tratar volúmenes que no aportan al objetivo.
 

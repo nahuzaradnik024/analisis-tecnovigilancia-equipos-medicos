@@ -48,3 +48,19 @@ tanto, este repositorio no contiene hallazgos ni conclusiones.
 Los resultados serán exploratorios: los eventos son reportes, no una prueba de
 causalidad, y no existe un denominador de equipos instalados para calcular tasas
 de falla.
+
+## Ejecución de la extracción
+
+Con Python 3.12 o superior:
+
+```powershell
+python src/extraer_openfda.py
+```
+
+El script descarga recalls individuales y consulta eventos solo como tablas
+agregadas por año y tipo, usando los códigos de `data/codigos_producto.csv`.
+Los archivos resultantes se guardan localmente en `data/raw/` y
+`data/processed/`, excluidos del repositorio para no versionar datos descargados.
+
+Los resultados de la primera extracción y sus controles iniciales se documentan
+en `docs/05_extraccion_inicial.md`.

@@ -24,7 +24,7 @@ interpretan como el tamaño definitivo del recorte del proyecto.
 |---|---|---|---|
 | P1: recalls por año y categoría | Recalls | `product_code`, `event_date_initiated`, `product_description`, `openfda.device_class` | `device_class` es la clasificación regulatoria del dispositivo, no la gravedad del recall. |
 | P2: tiempo de cierre | Recalls | `event_date_initiated`, `event_date_terminated`, `recall_status` | Hay recalls abiertos sin fecha de terminación; se excluyen del cálculo y se informan. |
-| P3: causas y problemas | Recalls / Eventos | `root_cause_description`, `reason_for_recall`, `product_problems`, `product_problem_flag` | `product_problems` es opcional; cuando no esté disponible no se inventará el problema a partir de texto. |
+| P3: causas y señal de problema | Recalls / Eventos | `root_cause_description`, `reason_for_recall`, `product_problem_flag` | `product_problems` es opcional y no se usará para construir categorías inventadas. |
 | P4: perfil de eventos | Eventos | `event_type`, `date_of_event`, `date_received` | `event_type` incluye valores como `Death`, `Injury` y `Malfunction`. |
 | P5: cruce exploratorio | Ambos | `product_code` / `device.device_report_product_code` | La equivalencia se hará por código FDA de tres letras. |
 
