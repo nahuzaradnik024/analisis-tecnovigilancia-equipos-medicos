@@ -1,53 +1,51 @@
 # Análisis de tecnovigilancia de equipos médicos
 
-Proyecto final de análisis de datos aplicado a ingeniería clínica. Estudia
-recalls y reportes de eventos adversos de dispositivos médicos publicados por
-openFDA (EE. UU.) para producir evidencia exploratoria que ayude a priorizar
-la vigilancia, el mantenimiento preventivo y la evaluación de compra.
+En este proyecto final analizo recalls y reportes de eventos adversos de cuatro categorías de equipos médicos hospitalarios. Uso datos públicos de openFDA para encontrar patrones que puedan orientar la tecnovigilancia, el mantenimiento preventivo y la evaluación técnica durante la compra de equipos.
 
 ## Objetivo
 
-Describir cómo se distribuyen los recalls y los eventos adversos reportados en
-cuatro categorías de equipos hospitalarios, qué problemas se reportan con más
-frecuencia y cuánto demoran en cerrarse los recalls.
+Busco describir cómo se distribuyen los recalls y los eventos adversos reportados entre 2018 y 2025, qué causas aparecen con más frecuencia y cuánto demora el cierre de los recalls cuando esa información está disponible.
 
-La definición precisa del problema y las preguntas están en
-[`docs/01_alcance_y_preguntas.md`](docs/01_alcance_y_preguntas.md).
+La definición completa del problema y las preguntas de análisis está en [docs/01_alcance_y_preguntas.md](docs/01_alcance_y_preguntas.md).
 
-## Estado del proyecto
+## Estado actual
 
-**Etapa actual:** diseño. Aún no se descargaron ni analizaron datos; por lo
-tanto, este repositorio no contiene hallazgos ni conclusiones.
+🟢 **Extracción inicial completada.** Ya validé las fuentes, seleccioné los códigos FDA y generé el recorte inicial. Ahora estoy documentando calidad, unidad de análisis y regla de deduplicación antes de calcular indicadores o sacar conclusiones.
 
-## Estructura
+## Estructura del repositorio
 
 ```text
 ├── data/
-│   ├── raw/          # Descargas originales; no se modifican
-│   └── processed/    # Tablas limpias y agregadas
-├── docs/             # Alcance, decisiones y bitácora
-├── notebooks/        # Análisis reproducible
-├── reports/          # Figuras, tablas finales y slides
-└── src/              # Extracción y funciones reutilizables
+│   ├── codigos_producto.csv  # Configuración de las categorías analizadas
+│   ├── raw/                  # Descargas originales; no se modifican ni versionan
+│   └── processed/            # Tablas limpias y agregadas; no se versionan
+├── docs/                     # Alcance, decisiones, calidad y bitácora
+├── notebooks/                # Análisis reproducible
+├── reports/                  # Figuras, tablas finales y presentación
+└── src/                      # Extracción y funciones reutilizables
 ```
+
+## Cómo estoy aplicando ingeniería de software
+
+Organizo el análisis como un producto de datos pequeño y reproducible: separo configuración, código, datos originales, datos procesados y documentación; valido entradas antes de analizar; guardo metadatos de cada extracción; y uso Git para conservar la historia de decisiones y cambios. El detalle está en [docs/06_arquitectura_del_proyecto.md](docs/06_arquitectura_del_proyecto.md).
 
 ## Hoja de ruta
 
-1. Validar la API y los campos reales con una muestra pequeña.
-2. Seleccionar códigos de producto y fijar el período.
-3. Extraer y conservar datos crudos con metadatos de descarga.
-4. Limpiar, documentar calidad y construir tablas analíticas.
-5. Calcular KPIs, visualizar y redactar hallazgos con limitaciones.
-6. Preparar dashboard, slides y documentación de entrega.
+1. 🟢 Validar la API y los campos reales con una muestra pequeña.
+2. 🟢 Seleccionar códigos de producto y fijar el período.
+3. 🟢 Extraer recalls individuales y eventos agregados, junto con sus metadatos.
+4. 🟡 Documentar calidad, diccionario de datos y regla de deduplicación.
+5. ⚪ Calcular indicadores, visualizar y redactar hallazgos con sus limitaciones.
+6. ⚪ Preparar dashboard, presentación y documentación final.
 
-## Fuentes previstas
+La bitácora con entregables y decisiones está en [docs/02_hoja_de_ruta.md](docs/02_hoja_de_ruta.md).
+
+## Fuentes
 
 - [openFDA Device Recalls](https://open.fda.gov/apis/device/recall/)
 - [openFDA Device Adverse Events (MAUDE)](https://open.fda.gov/apis/device/event/)
 
-Los resultados serán exploratorios: los eventos son reportes, no una prueba de
-causalidad, y no existe un denominador de equipos instalados para calcular tasas
-de falla.
+Los resultados son exploratorios. Los eventos son reportes y no prueban causalidad; además, no cuento con el número de equipos instalados o usos por equipo para calcular tasas reales de falla.
 
 ## Ejecución de la extracción
 
@@ -57,10 +55,6 @@ Con Python 3.12 o superior:
 python src/extraer_openfda.py
 ```
 
-El script descarga recalls individuales y consulta eventos solo como tablas
-agregadas por año y tipo, usando los códigos de `data/codigos_producto.csv`.
-Los archivos resultantes se guardan localmente en `data/raw/` y
-`data/processed/`, excluidos del repositorio para no versionar datos descargados.
+El script descarga recalls individuales y consulta eventos como tablas agregadas por año y tipo, usando los códigos de `data/codigos_producto.csv`. Los resultados se guardan localmente en `data/raw/` y `data/processed/`; esos archivos están excluidos de Git porque se pueden reproducir con el código y no conviene versionar datos descargados.
 
-Los resultados de la primera extracción y sus controles iniciales se documentan
-en `docs/05_extraccion_inicial.md`.
+Los resultados y los controles de la primera extracción están en [docs/05_extraccion_inicial.md](docs/05_extraccion_inicial.md).

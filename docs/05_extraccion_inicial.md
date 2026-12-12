@@ -2,11 +2,11 @@
 
 **Fecha de extracción:** 2026-12-12
 **Período:** 2018-01-01 a 2025-12-31
-**Script:** `src/extraer_openfda.py`.
+**Script ejecutado:** `src/extraer_openfda.py`
 
-## Archivos generados localmente
+## Archivos que generé localmente
 
-| Archivo | Contenido | Filas/registros |
+| Archivo | Contenido | Filas o registros |
 |---|---|---:|
 | `data/raw/recalls_2018_2025.jsonl` | Respuesta cruda de recalls, preservada sin modificar | 560 |
 | `data/processed/recalls_2018_2025.csv` | Campos seleccionados de recalls | 560 |
@@ -14,8 +14,7 @@
 | `data/processed/indicador_problema_producto_2018_2025.csv` | Conteos por indicador `Y`, `N` o vacío de problema de producto | 12 |
 | `data/processed/metadatos_extraccion.json` | Fecha, período, fuentes y cantidades extraídas | — |
 
-Los archivos descargados no se suben a GitHub: son reproducibles con el
-script y están excluidos por `.gitignore`.
+No subo los archivos descargados a GitHub: se pueden reproducir con el script y están excluidos mediante `.gitignore`.
 
 ## Cantidad de recalls extraídos
 
@@ -29,30 +28,18 @@ script y están excluidos por `.gitignore`.
 
 ## Validaciones iniciales
 
-- Los cuatro códigos tienen eventos en los ocho años del período.
-- La tabla agregada contiene los tipos `Death`, `Injury`, `Malfunction`,
-  `Other`, `No answer provided` y algunos valores vacíos. Los vacíos se
-  conservarán y cuantificarán antes de calcular porcentajes.
+- Confirmé que los cuatro códigos tienen eventos en los ocho años del período.
+- La tabla agregada contiene `Death`, `Injury`, `Malfunction`, `Other`, `No answer provided` y algunos valores vacíos. Voy a conservar y cuantificar los vacíos antes de calcular porcentajes.
 - Ningún recall tiene fecha de inicio vacía.
-- **383 de 560** registros de recall no tienen fecha de cierre. No es un error
-  de carga: se tratarán como recalls sin cierre disponible y se excluirán del
-  cálculo de duración.
-- Hay **90 valores de `res_event_number` repetidos**. Antes de contar recalls
-  únicos o calcular duraciones se definirá la unidad de análisis y la regla de
-  deduplicación; no se eliminaron filas en esta etapa.
+- **383 de 560** registros no tienen fecha de cierre. No los voy a tratar como un error de carga: los consideraré recalls sin cierre disponible y los excluiré del cálculo de duración.
+- Encontré **90 valores repetidos de `res_event_number`**. Antes de contar recalls únicos o calcular duraciones voy a definir la unidad de análisis y la regla de deduplicación; en esta etapa no eliminé filas.
 
 ## Decisión de diseño confirmada
 
-Los eventos se consultaron únicamente como tablas agregadas. El recorte
-equivalente de eventos crudos supera 1,7 millones de reportes, mientras que las
-tablas agregadas responden P3, P4 y P5 sin descargar información innecesaria.
+Consulté los eventos únicamente como tablas agregadas. El recorte equivalente de eventos crudos supera 1,7 millones de reportes, mientras que las tablas agregadas responden P3, P4 y P5 sin descargar información innecesaria.
 
-La pregunta sobre causas se responderá con `root_cause_description` y
-`reason_for_recall` de recalls. Para eventos, el campo disponible de forma
-agregable es el indicador `product_problem_flag`, no una lista completa y
-homogénea de problemas específicos.
+Voy a responder la pregunta sobre causas con `root_cause_description` y `reason_for_recall` de los recalls. Para eventos, el campo disponible de forma agregable es `product_problem_flag`; no cuento con una lista completa y homogénea de problemas específicos.
 
-## Próximo paso
+## Siguiente paso
 
-Construir el diccionario de datos y definir la regla de deduplicación de
-recalls antes de realizar KPIs, gráficos o conclusiones.
+Voy a construir el diccionario de datos y definir la regla de deduplicación de recalls antes de generar indicadores, gráficos o conclusiones.
