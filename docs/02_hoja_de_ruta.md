@@ -16,7 +16,7 @@ Uso esta hoja como bitácora operativa. Marco una etapa como completada únicame
 
 ## Próxima acción
 
-Antes de calcular indicadores, voy a definir la unidad de análisis y la regla de deduplicación de recalls. Después voy a documentar el diccionario de datos y las reglas de calidad aplicadas.
+Voy a completar P5 como comparación descriptiva por código y año, usando inicio de notificación para recalls y recepción por la FDA para reportes. Antes de cerrar el proyecto, voy a reforzar la extracción y exportar tablas verificadas para Tableau. La auditoría y la reformulación de P2 están en [08_auditoria_metodologica.md](08_auditoria_metodologica.md).
 
 ## Decisiones registradas
 
@@ -28,3 +28,4 @@ Antes de calcular indicadores, voy a definir la unidad de análisis y la regla d
 | 2026-12-12 | Fijé FRN, CBK, MKJ y MHX | La clasificación FDA y la prueba de volumen coinciden con las cuatro categorías | Dejé listo el recorte para extracción |
 | 2026-12-12 | Extraje recalls individuales y eventos agregados | El volumen de eventos crudos supera 1,7 millones | Dejé los datos locales listos para limpieza |
 | 2026-12-12 | Definí `product_res_number` como unidad de análisis | Es único en las 560 filas; `res_event_number` puede agrupar varios recalls de producto | No elimino filas por repetición de evento regulatorio |
+| 2026-12-14 | Reformulé P2 como estado y cobertura de terminación; traduje las etiquetas | Solo 177 registros tienen terminación, y 5 sin fecha están completados | Conservo duraciones como complemento y distingo productos de eventos regulatorios |

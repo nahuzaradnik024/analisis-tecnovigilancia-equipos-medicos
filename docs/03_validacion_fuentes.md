@@ -45,3 +45,7 @@ Usé `MGQ` y `FNJ` solamente para comprobar la sintaxis de la API; no forman par
 ## Ajuste de alcance
 
 El endpoint de recalls no expuso una clase de gravedad del recall (I, II o III). El endpoint `device/enforcement` sí contiene `classification`, pero no contiene `product_code`, así que no permite aplicar el mismo recorte por categoría FDA de manera directa. Para evitar un cruce inseguro entre fuentes, eliminé la comparación por clase de recall de P1 y del indicador correspondiente. Puedo conservar `openfda.device_class` solo como clasificación regulatoria del dispositivo cuando aporte contexto.
+
+## Revisión posterior del significado de los campos
+
+La prueba inicial confirmó disponibilidad, pero no bastaba para interpretar el tiempo de terminación. En la auditoría del 14/12/2026 distinguí acciones completadas de terminación por la FDA y reformulé P2. Las fichas oficiales individuales también muestran clase del recall, aunque esa información no está en la tabla procesada; incorporarla exigiría un enriquecimiento verificable. Documento fuentes, casos comprobados y limitaciones en [08_auditoria_metodologica.md](08_auditoria_metodologica.md).

@@ -25,7 +25,7 @@ docs/alcance y decisiones ─┘                                  │
 
 ## Principios que ya aplico
 
-- **Reproducibilidad:** puedo volver a generar el recorte con el script y la configuración versionada.
+- **Reproducibilidad:** puedo repetir el procedimiento con el script y la configuración versionada. Para reproducir las mismas cifras necesito conservar la descarga: una API actualizada puede devolver otros resultados.
 - **Una única fuente de configuración:** los códigos de producto viven en un CSV, no duplicados en distintas partes del código.
 - **Trazabilidad:** guardo fecha, período y cantidades de cada extracción en metadatos.
 - **Eficiencia:** extraigo los 560 recalls individuales, pero consulto más de 1,7 millones de eventos como agregados porque las filas crudas no agregan valor a mis preguntas.
@@ -35,7 +35,7 @@ docs/alcance y decisiones ─┘                                  │
 
 ## Qué voy a incorporar en la siguiente etapa
 
-Antes del análisis voy a formalizar controles de calidad: validación de columnas esperadas, fechas válidas, valores nulos, tipos de evento y duplicados. También voy a documentar una regla explícita para `res_event_number` y separar las funciones de lectura, validación, transformación y escritura. Cuando esos controles estén definidos, voy a agregar pruebas automatizadas para las reglas más importantes.
+Ya incorporé la auditoría local en `src/auditar_analisis.py` y las traducciones en `src/etiquetas_es.py`. Antes de renovar la extracción voy a incorporar escritura temporal, reintentos limitados y conservación de respuestas agregadas originales y sus metadatos de fuente. Dejo los hallazgos y pendientes concretos en [08_auditoria_metodologica.md](08_auditoria_metodologica.md).
 
 ## Qué significa trabajar con criterio de ingeniería de software
 

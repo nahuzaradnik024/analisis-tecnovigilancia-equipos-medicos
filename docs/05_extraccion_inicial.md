@@ -31,7 +31,7 @@ No subo los archivos descargados a GitHub: se pueden reproducir con el script y 
 - Confirmé que los cuatro códigos tienen eventos en los ocho años del período.
 - La tabla agregada contiene `Death`, `Injury`, `Malfunction`, `Other`, `No answer provided` y algunos valores vacíos. Voy a conservar y cuantificar los vacíos antes de calcular porcentajes.
 - Ningún recall tiene fecha de inicio vacía.
-- **383 de 560** registros no tienen fecha de cierre. No los voy a tratar como un error de carga: los consideraré recalls sin cierre disponible y los excluiré del cálculo de duración.
+- **383 de 560** registros no tienen fecha de terminación. La revisión del 14/12/2026 distingue 378 abiertos y clasificados y 5 con acciones completadas. No interpreto automáticamente la falta de fecha como problema sin resolver; los excluyo del intervalo hasta la terminación.
 - Encontré **90 valores repetidos de `res_event_number`**. Antes de contar recalls únicos o calcular duraciones voy a definir la unidad de análisis y la regla de deduplicación; en esta etapa no eliminé filas.
 
 ## Decisión de diseño confirmada
@@ -42,4 +42,4 @@ Voy a responder la pregunta sobre causas con `root_cause_description` y `reason_
 
 ## Siguiente paso
 
-Voy a construir el diccionario de datos y definir la regla de deduplicación de recalls antes de generar indicadores, gráficos o conclusiones.
+Completé el diccionario y la auditoría local; documento sus resultados y límites en [08_auditoria_metodologica.md](08_auditoria_metodologica.md).

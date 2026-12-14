@@ -46,6 +46,10 @@ python src/validar_calidad.py
 ## Decisiones para el análisis
 
 - Para P1, contaré un recall por cada `product_res_number` y año de inicio.
-- Para P2, calcularé duración solo cuando existan fechas de inicio y cierre válidas; informaré cuántos casos quedaron fuera.
+- Para P2, informo estados y cobertura de terminación. Como complemento, calculo el intervalo hasta la terminación regulatoria solo con fechas válidas y estado terminado. Los 383 sin fecha incluyen 5 con acciones completadas: no equivalen todos a recalls abiertos.
 - Para P3, partiré de `root_cause_description` y documentaré cualquier agrupación de textos antes de mostrar resultados.
 - Para P4, incluiré explícitamente los tipos de evento vacíos en el control de calidad antes de calcular porcentajes.
+
+## Auditoría ampliada
+
+Ejecuto `python src/auditar_analisis.py` para verificar también estados, fechas negativas o posteriores a la extracción, período, códigos, categorías, claves agregadas, conteos no negativos, cobertura anual y conciliación entre tablas. Comparo los campos analizados con las 560 respuestas originales: no encontré diferencias. La extracción de eventos contiene 100 reportes sin tipo y 68 sin indicador de problema; los conservo en los denominadores. Consulto los límites semánticos en [08_auditoria_metodologica.md](08_auditoria_metodologica.md).
