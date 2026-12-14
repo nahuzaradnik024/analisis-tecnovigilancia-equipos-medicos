@@ -10,7 +10,7 @@ La definición completa del problema y las preguntas de análisis está en [docs
 
 ## Estado actual
 
-🟡 **Análisis en curso.** Ya validé las fuentes, seleccioné los códigos FDA, generé el recorte inicial y completé los controles de calidad. El primer notebook responde la evolución anual de recalls y la duración de los recalls cerrados.
+🟡 **Análisis en curso.** Ya validé las fuentes, seleccioné los códigos FDA, generé el recorte inicial y completé los controles de calidad. El primer notebook responde P1 a P4; queda pendiente el cruce exploratorio entre recalls y eventos.
 
 ## Estructura del repositorio
 
