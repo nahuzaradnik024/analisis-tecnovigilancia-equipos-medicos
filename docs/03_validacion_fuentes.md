@@ -5,7 +5,7 @@
 
 ## Resultado de la prueba
 
-La prueba fue exitosa. Confirmé que las dos fuentes principales tienen los campos necesarios para responder las preguntas P1, P2, P4 y P5.
+La prueba fue exitosa. Confirmé que las dos fuentes principales tienen los campos necesarios para responder las preguntas de volumen, causas, tipos de eventos, indicador de problema y estado documentado.
 
 | Fuente | Endpoint probado | Total informado en la prueba | Resultado |
 |---|---|---:|---|
@@ -19,11 +19,11 @@ Los totales pueden cambiar porque openFDA se actualiza periódicamente. Por eso 
 
 | Pregunta | Dataset | Campos que voy a usar | Observación |
 |---|---|---|---|
-| P1: recalls por año y categoría | Recalls | `product_code`, `event_date_initiated`, `product_description`, `openfda.device_class` | `device_class` es la clasificación regulatoria del dispositivo, no la gravedad del recall. |
-| P2: tiempo de cierre | Recalls | `event_date_initiated`, `event_date_terminated`, `recall_status` | Hay recalls abiertos sin fecha de terminación; los excluiré del cálculo y los informaré. |
-| P3: causas y señal de problema | Recalls / eventos | `root_cause_description`, `reason_for_recall`, `product_problem_flag` | No voy a crear categorías inventadas a partir de `product_problems`, que es opcional. |
-| P4: perfil de eventos | Eventos | `event_type`, `date_of_event`, `date_received` | `event_type` incluye valores como `Death`, `Injury` y `Malfunction`. |
-| P5: cruce exploratorio | Ambos | `product_code` / `device.device_report_product_code` | Voy a vincular las fuentes por el código FDA de tres letras. |
+| Volumen por año y categoría | Recalls | `product_code`, `event_date_initiated`, `product_description` | El conteo es de registros regulatorios, no de equipos físicos. |
+| Problemas y causas documentadas | Recalls | `root_cause_description`, `reason_for_recall` | No creo categorías inventadas a partir de `product_problems`, que es opcional. |
+| Indicador de problema | Eventos | `product_problem_flag` | Es una señal declarada en el reporte, no una prueba de causalidad. |
+| Perfil de eventos | Eventos | `event_type`, `date_of_event`, `date_received` | `event_type` incluye valores como `Death`, `Injury` y `Malfunction`. |
+| Estado y terminación | Recalls | `event_date_initiated`, `event_date_terminated`, `recall_status` | Describo cobertura y estado; no lo interpreto como reparación. |
 
 En los eventos, la información del dispositivo está dentro del arreglo `device`, no en el nivel principal del reporte. Un evento puede contener más de un dispositivo; voy a conservar esa condición al limpiar e interpretar los resultados.
 

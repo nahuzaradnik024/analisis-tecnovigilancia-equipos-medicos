@@ -4,7 +4,7 @@ Revisé el proyecto el 14/12/2026: código de extracción y validación, respues
 
 ## Conclusión
 
-El proyecto es útil para describir notificaciones y causas documentadas. Corrijo la interpretación de terminación regulatoria y la presentación de causas en investigación. No uso el recorte para medir reparación hospitalaria, riesgo real ni estado operativo actual. La aritmética de duración era correcta, pero la comparación de medianas no mostraba suficientemente el sesgo de seleccionar solo registros terminados.
+El proyecto es útil para describir problemas, causas documentadas y tipos de eventos presentes en registros regulatorios. Corrijo la interpretación de terminación regulatoria y la presentación de causas en investigación. No uso el recorte para medir reparación hospitalaria, disponibilidad, riesgo real ni estado operativo actual. La aritmética de duración era correcta, pero queda como contexto secundario de la fuente y no como objetivo del proyecto.
 
 ## Qué comprobé localmente
 
@@ -41,10 +41,11 @@ La [página general de openFDA](https://open.fda.gov/apis/device/recall/) advier
 | Pregunta | Evaluación y ajuste |
 |---|---|
 | P1 | Los conteos son correctos como registros de producto. Agrego conteos de eventos regulatorios para mostrar el efecto de campañas con varios productos. |
-| P2 | Reformulo como estado documentado y cobertura por categoría y año. La duración queda complementaria y no es indicador de desempeño. |
-| P3 | Traduzco las 27 etiquetas de causa sin agruparlas. Distingo investigación/desconocida de causa técnica y muestro registros y eventos regulatorios. |
-| P4 | Muestro conteos, porcentajes y denominadores; defino muerte o lesión explícitamente. El año corresponde a recepción por la FDA. No identifico pacientes únicos con agregados. |
-| P5 | Pendiente. La futura comparación será agregada por categoría/año, sin enlace de incidentes a recalls ni inferencia causal. |
+| P2 | Las causas y motivos se describen tal como están documentados. Distingo investigación/desconocida de una causa técnica confirmada. |
+| P3 | Muestro conteos, porcentajes y denominadores; el año corresponde a recepción por la FDA. No identifico pacientes únicos con agregados. |
+| P4 | Presento `Y`, `N` y vacío como indicador declarado de problema de producto, sin atribución causal. |
+| P5 | El estado y la cobertura de terminación describen la información disponible en la descarga. La duración no es tiempo de reparación. |
+| P6 | Integro diferencias entre categorías sin unir eventos adversos con recalls individuales ni afirmar riesgo relativo. |
 
 Mantengo los códigos por su relevancia y documento sus límites: un código no cubre necesariamente toda una familia comercial. El Aestiva 7900 demuestra que CBK incluye sistemas de anestesia. No elijo categorías por tener más cierres después de observar resultados. Si la pregunta principal fuera eficacia o tiempo de reparación, necesitaría registros de mantenimiento y acciones de campo, con fechas operativas verificables.
 
@@ -58,4 +59,4 @@ Un CSV conservado es auditable localmente; repetir la consulta de una API que ca
 
 ## Próximos pasos
 
-Completar P5, reforzar la extracción antes de una nueva descarga y preparar tablas conciliadas para Tableau. Después voy a construir el dashboard y redactar conclusiones que separen volumen reportado, causas documentadas y cobertura de información.
+Completar la lectura integrada, reforzar la extracción antes de una nueva descarga y preparar tablas conciliadas para Tableau. Después voy a construir el dashboard y redactar conclusiones que separen volumen reportado, problemas documentados, tipos de eventos y cobertura de información.

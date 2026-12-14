@@ -38,7 +38,7 @@ No subo los archivos descargados a GitHub: se pueden reproducir con el script y 
 
 Consulté los eventos únicamente como tablas agregadas. El recorte equivalente de eventos crudos supera 1,7 millones de reportes, mientras que las tablas agregadas responden P3, P4 y P5 sin descargar información innecesaria.
 
-Voy a responder la pregunta sobre causas con `root_cause_description` y `reason_for_recall` de los recalls. Para eventos, el campo disponible de forma agregable es `product_problem_flag`; no cuento con una lista completa y homogénea de problemas específicos.
+Respondo la pregunta sobre problemas y causas con `root_cause_description` y `reason_for_recall` de los recalls. Para eventos, el campo disponible de forma agregable es `product_problem_flag`; no cuento con una lista completa y homogénea de problemas técnicos específicos.
 
 ## Siguiente paso
 

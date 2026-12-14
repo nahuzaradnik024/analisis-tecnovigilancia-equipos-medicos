@@ -1,79 +1,86 @@
 # Alcance y preguntas de análisis
 
-## Problema que quiero resolver
+## Problema que analizo
 
-En este proyecto busco identificar señales externas de tecnovigilancia que me ayuden a priorizar la revisión de mantenimiento preventivo y la evaluación técnica de equipos médicos durante una compra. No busco tomar decisiones clínicas ni calcular una tasa real de falla.
+En este proyecto describo qué problemas, causas documentadas y tipos de eventos aparecen en los registros regulatorios de la FDA para cuatro categorías de dispositivos médicos hospitalarios. Uso dos fuentes públicas: registros de retiro o corrección de productos (recalls) y reportes de eventos adversos.
 
-## Para quién y qué voy a entregar
+El foco está en la **señal regulatoria documentada**: qué se notificó, con qué causa declarada, qué tipo de evento fue reportado y cómo se distribuyen esos registros por categoría y año. El análisis sirve para ordenar y explorar información de tecnovigilancia desde la perspectiva de la ingeniería biomédica.
 
-- **Audiencia:** una jefatura de ingeniería clínica hospitalaria.
-- **Producto final:** un notebook reproducible, tablas agregadas para Tableau Public, un dashboard y una presentación ejecutiva de 5 a 10 minutos.
-- **Contexto de los datos:** uso registros regulatorios de Estados Unidos como referencia técnica; no los tomo como una descripción directa del parque tecnológico argentino.
+No intento medir el tiempo que un equipo permanece fuera de servicio, el tiempo de reparación, la disponibilidad hospitalaria, la tasa real de fallas ni el riesgo clínico. La API no contiene las fechas operativas de retiro y retorno de cada equipo en un hospital. Tampoco uso los registros para afirmar que un dispositivo causó un evento.
 
-## Alcance definido
+## Por qué hago este análisis
 
-| Decisión | Definición | Criterio |
-|---|---|---|
-| Período | Del 2018-01-01 al 2025-12-31 | Comparo ocho años completos y mantengo un volumen manejable. |
-| Categorías | FRN: bombas de infusión; CBK: ventiladores continuos de uso institucional; MKJ: desfibriladores externos automáticos no vestibles; MHX: monitores fisiológicos con alarmas | Uso un código FDA específico y comparable por categoría. |
-| Unidad de recalls | Número de retiro/corrección de producto (`product_res_number`) | Distingo 560 registros de producto de 294 eventos regulatorios. El código FDA identifica la categoría. |
-| Unidad de eventos | Reporte adverso que incluye un dispositivo del `product_code` seleccionado | Un reporte puede incluir más de un dispositivo; voy a conservar esa condición al interpretar resultados. |
-| Resultado | Volúmenes, distribuciones y patrones descriptivos | No voy a calcular tasas de falla ni afirmar causalidad. |
+El tema está directamente relacionado con la ingeniería biomédica porque permite estudiar problemas asociados a tecnologías médicas, interpretar clasificaciones regulatorias y organizar señales que pueden ser útiles al revisar equipos, incidentes y necesidades de tecnovigilancia. El resultado no reemplaza una investigación técnica de campo: muestra qué queda documentado en las fuentes regulatorias.
 
-Confirmé los códigos con la clasificación oficial de la FDA y una prueba de volumen de la API el 2026-12-12. Dejo el detalle y las fuentes en [docs/04_seleccion_codigos.md](04_seleccion_codigos.md).
+## Unidad y fuentes de análisis
+
+| Elemento | Definición |
+|---|---|
+| Período | Inicio de recalls y recepción de eventos entre 2018-01-01 y 2025-12-31 |
+| Categorías | FRN: bombas de infusión; CBK: ventiladores continuos de uso institucional; MKJ: desfibriladores externos automáticos no vestibles; MHX: monitores fisiológicos con alarmas |
+| Unidad de recall | Registro de producto identificado por `product_res_number` |
+| Unidad de evento | Reporte agregado por código, año y tipo de evento; no equivale necesariamente a una persona ni a un incidente independiente |
+| Fuentes | openFDA Device Recalls y openFDA Device Adverse Events (MAUDE) |
+| Contexto | Registros regulatorios de Estados Unidos; no describen directamente el parque tecnológico argentino |
+
+La extracción contiene 560 registros de producto asociados a 294 eventos regulatorios. No deduplico por `res_event_number`, porque un mismo evento regulatorio puede abarcar varios productos.
 
 ## Pregunta central
 
-**¿Cómo se distribuyen los recalls y los reportes de eventos adversos graves en cuatro categorías de equipos hospitalarios entre 2018 y 2025, qué problemas se reportan con mayor frecuencia y qué señales pueden orientar la tecnovigilancia hospitalaria?**
+**¿Qué problemas y eventos aparecen en los registros regulatorios de cuatro categorías de dispositivos médicos hospitalarios entre 2018 y 2025, y cómo se distribuyen según la categoría y el año?**
 
 ## Preguntas específicas
 
-### P1 — Evolución de recalls
+### P1 — Volumen y evolución
 
-**¿Cómo evolucionan anualmente los recalls por categoría de equipo?**
+**¿Cómo se distribuyen los registros de retiro o corrección por categoría y año de inicio?**
 
-- Voy a medir la cantidad de recalls únicos por año y categoría.
-- Voy a usar una línea anual por categoría.
+Informo cantidad de registros de producto y, como contexto, cantidad de eventos regulatorios distintos. No presento esos conteos como cantidad de equipos físicos.
 
-### P2 — Estado documentado y disponibilidad de terminación
+### P2 — Problemas y causas documentadas
 
-**¿Qué estados y qué cobertura de fecha de terminación presenta la descarga por categoría y año de inicio?**
+**¿Qué causas raíz y motivos de retiro aparecen con mayor frecuencia en cada categoría?**
 
-- Distingo registros abiertos y clasificados, acciones completadas y terminación por la FDA. Los estados reflejan la descarga; no los uso como alertas actuales.
-- Como complemento, describo el intervalo entre inicio y terminación solo entre registros con ambas fechas válidas. No lo interpreto como tiempo de reparación ni desempeño del fabricante: solo el 31,6 % tiene terminación documentada y la cobertura depende de categoría y antigüedad.
-- Selecciono inicios entre 2018 y 2025; las fechas de terminación se observan hasta la extracción del 12/12/2026. No descarto cierres posteriores a 2025.
+Describo las etiquetas informadas por la empresa y conservo por separado las categorías de investigación o causa desconocida. No convierto un texto incompleto en una causa técnica confirmada.
 
-### P3 — Causas y señal de problemas
+### P3 — Tipos de eventos adversos
 
-**¿Qué causas raíz de recalls aparecen con más frecuencia en cada categoría y qué proporción de sus eventos indica un problema de producto?**
+**¿Qué tipos de eventos adversos se reportan para cada categoría?**
 
-- Voy a medir la frecuencia de causas raíz y la proporción de eventos con `product_problem_flag`.
-- Voy a documentar cualquier agrupación manual de motivos textuales y no voy a inferir problemas específicos desde el texto de eventos.
+Comparo muerte, lesión, mal funcionamiento, otros, sin respuesta y valores vacíos. El año corresponde a la recepción del reporte por la FDA, no necesariamente al momento del incidente.
 
-### P4 — Perfil de severidad de eventos reportados
+### P4 — Indicador de problema de producto
 
-**¿Qué proporción de los reportes corresponde a muerte, lesión y malfuncionamiento en cada categoría?**
+**¿Qué proporción de los reportes incluye el indicador de problema de producto y cómo varía entre categorías?**
 
-- Voy a calcular conteos y porcentajes dentro de cada categoría.
-- Voy a usar barras apiladas al 100 % y voy a mostrar el total de reportes.
+Presento el indicador `Y`, `N` y vacío como una señal declarada en el reporte. No lo interpreto como una atribución causal ni como una clasificación clínica.
 
-### P5 — Señal exploratoria entre ambas fuentes
+### P5 — Estado del registro regulatorio
 
-**¿Qué categorías concentran simultáneamente más recalls y más eventos graves reportados?**
+**¿Qué estados y qué cobertura de fecha de terminación aparecen en los recalls?**
 
-- Voy a comparar recalls únicos y eventos graves por categoría y año.
-- Voy a interpretar el resultado como una prioridad exploratoria de revisión, sin afirmar riesgo real ni causalidad.
+Uso esta pregunta para describir la completitud y el estado documentado de la base. La fecha de terminación corresponde a la acción regulatoria, no a la reparación ni al retorno a servicio de un equipo. El intervalo entre inicio y terminación queda como descripción secundaria de los casos con ambas fechas, nunca como tiempo de arreglo.
 
-## Indicadores que voy a informar
+### P6 — Lectura integrada
 
-1. Recalls por categoría y año.
-2. Porcentaje de registros con fecha de terminación y distribución de estados documentados. La duración es un análisis complementario.
-3. Porcentaje y cantidad de reportes clasificados como muerte o lesión por categoría, conservando los demás tipos en el denominador.
-4. Participación de las tres causas o problemas más frecuentes.
+**¿Qué diferencias de problemas y eventos se observan entre las cuatro categorías?**
 
-## Criterios de calidad del resultado
+Comparo patrones descriptivos entre fuentes, sin unir un evento adverso con un recall individual y sin afirmar que una categoría sea más riesgosa. Las dos fuentes tienen unidades, coberturas y sesgos diferentes.
 
-- Cada figura tiene que responder una pregunta definida en este documento.
-- Cada hallazgo tiene que seguir la secuencia **dato → interpretación → recomendación prudente**.
-- Voy a preservar los datos crudos sin modificarlos y voy a registrar filtros, exclusiones, campos usados y fecha de extracción.
-- Voy a declarar los límites: ausencia de denominador, sesgo de notificación, imposibilidad de inferir causalidad y contexto estadounidense.
+## Indicadores que informo
+
+1. Registros de producto y eventos regulatorios por categoría y año.
+2. Frecuencia de causas y motivos documentados en recalls.
+3. Conteos y porcentajes de tipos de eventos reportados.
+4. Cobertura del indicador de problema de producto.
+5. Estados y cobertura de fecha de terminación de los recalls.
+
+## Límites que forman parte de la respuesta
+
+- Los registros son notificaciones regulatorias y reportes pasivos, no un censo de equipos ni una tasa de falla.
+- No hay denominador de equipos instalados, horas de uso, pacientes expuestos ni cantidad de unidades retiradas.
+- Un reporte puede incluir más de un dispositivo y los agregados no permiten identificar pacientes únicos ni duplicados clínicos.
+- Los datos son de Estados Unidos y las fechas de la FDA no representan tiempos operativos de un hospital argentino.
+- La ausencia de una fecha o de una causa no prueba que el problema siga activo ni que la información sea falsa; indica un campo no documentado en la descarga.
+
+Cada conclusión del notebook debe separar **dato observado**, **interpretación permitida** y **lo que no puedo afirmar**.
