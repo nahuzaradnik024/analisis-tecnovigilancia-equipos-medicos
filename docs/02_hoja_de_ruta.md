@@ -11,7 +11,7 @@ Uso esta hoja como bitácora operativa. Marco una etapa como completada únicame
 | 2. Selección | `data/codigos_producto.csv` con código, categoría y evidencia | 🟢 Completada · 2026-12-12 |
 | 3. Extracción | Script, datos crudos y metadatos de descarga | 🟢 Completada · 2026-12-12 |
 | 4. Calidad | Diccionario de datos y reporte de nulos, duplicados y fechas | 🟢 Completada · 2026-12-12 |
-| 5. Análisis | Notebook ejecutado, indicadores y figuras | ⚪ Pendiente |
+| 5. Análisis | Notebook ejecutado, indicadores y figuras | 🟡 En curso |
 | 6. Comunicación | Dashboard, slides, README final y limitaciones | ⚪ Pendiente |
 
 ## Próxima acción

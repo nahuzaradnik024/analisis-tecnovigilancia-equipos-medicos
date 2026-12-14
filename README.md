@@ -10,7 +10,7 @@ La definición completa del problema y las preguntas de análisis está en [docs
 
 ## Estado actual
 
-🟢 **Extracción inicial completada.** Ya validé las fuentes, seleccioné los códigos FDA y generé el recorte inicial. Ahora estoy documentando calidad, unidad de análisis y regla de deduplicación antes de calcular indicadores o sacar conclusiones.
+🟡 **Análisis en curso.** Ya validé las fuentes, seleccioné los códigos FDA, generé el recorte inicial y completé los controles de calidad. El primer notebook responde la evolución anual de recalls y la duración de los recalls cerrados.
 
 ## Estructura del repositorio
 
