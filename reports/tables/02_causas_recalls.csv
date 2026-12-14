@@ -1,0 +1,68 @@
+﻿categoria,product_code,causa_original,causa_es,recalls,eventos_regulatorios,porcentaje_categoria
+Bombas de infusión,FRN,Under Investigation by firm,En investigación por la empresa,61,23,29.05
+Bombas de infusión,FRN,Device Design,Diseño del dispositivo,39,18,18.57
+Bombas de infusión,FRN,Process control,Control del proceso,22,13,10.48
+Bombas de infusión,FRN,Software design,Diseño del software,13,10,6.19
+Bombas de infusión,FRN,Component design/selection,Diseño o selección de componentes,12,10,5.71
+Bombas de infusión,FRN,Nonconforming Material/Component,Material o componente no conforme,11,9,5.24
+Bombas de infusión,FRN,Other,Otra causa,9,3,4.29
+Bombas de infusión,FRN,Employee error,Error del personal,8,4,3.81
+Bombas de infusión,FRN,Software design (manufacturing process),Diseño del software del proceso de fabricación,8,3,3.81
+Bombas de infusión,FRN,Labeling design,Diseño del etiquetado,6,3,2.86
+Bombas de infusión,FRN,Software Design Change,Cambio en el diseño del software,6,6,2.86
+Bombas de infusión,FRN,Process design,Diseño del proceso,5,2,2.38
+Bombas de infusión,FRN,Process change control,Control de cambios del proceso,4,4,1.9
+Bombas de infusión,FRN,Reprocessing Controls,Controles de reprocesamiento,2,1,0.95
+Bombas de infusión,FRN,Component change control,Control de cambios de componentes,1,1,0.48
+Bombas de infusión,FRN,Software Manufacturing/Software Deployment,Producción o implementación del software,1,1,0.48
+Bombas de infusión,FRN,Software change control,Control de cambios del software,1,1,0.48
+Bombas de infusión,FRN,Use error,Error de uso,1,1,0.48
+Desfibriladores externos automáticos,MKJ,Process control,Control del proceso,25,18,27.47
+Desfibriladores externos automáticos,MKJ,Under Investigation by firm,En investigación por la empresa,20,5,21.98
+Desfibriladores externos automáticos,MKJ,Device Design,Diseño del dispositivo,11,9,12.09
+Desfibriladores externos automáticos,MKJ,Unknown/Undetermined by firm,Desconocida o no determinada por la empresa,8,1,8.79
+Desfibriladores externos automáticos,MKJ,Process design,Diseño del proceso,6,2,6.59
+Desfibriladores externos automáticos,MKJ,Component design/selection,Diseño o selección de componentes,4,2,4.4
+Desfibriladores externos automáticos,MKJ,Nonconforming Material/Component,Material o componente no conforme,3,2,3.3
+Desfibriladores externos automáticos,MKJ,Employee error,Error del personal,2,2,2.2
+Desfibriladores externos automáticos,MKJ,Packaging change control,Control de cambios del embalaje,2,1,2.2
+Desfibriladores externos automáticos,MKJ,Process change control,Control de cambios del proceso,2,2,2.2
+Desfibriladores externos automáticos,MKJ,Software design,Diseño del software,2,1,2.2
+Desfibriladores externos automáticos,MKJ,Component change control,Control de cambios de componentes,1,1,1.1
+Desfibriladores externos automáticos,MKJ,Labeling False and Misleading,Etiquetado falso o engañoso,1,1,1.1
+Desfibriladores externos automáticos,MKJ,Labeling mix-ups,Confusión de etiquetas,1,1,1.1
+Desfibriladores externos automáticos,MKJ,Other,Otra causa,1,1,1.1
+Desfibriladores externos automáticos,MKJ,Use error,Error de uso,1,1,1.1
+Desfibriladores externos automáticos,MKJ,Vendor change control,Control de cambios del proveedor,1,1,1.1
+Monitores fisiológicos con alarmas,MHX,Software design,Diseño del software,57,27,47.9
+Monitores fisiológicos con alarmas,MHX,Device Design,Diseño del dispositivo,23,10,19.33
+Monitores fisiológicos con alarmas,MHX,Labeling design,Diseño del etiquetado,6,2,5.04
+Monitores fisiológicos con alarmas,MHX,Under Investigation by firm,En investigación por la empresa,6,6,5.04
+Monitores fisiológicos con alarmas,MHX,Component change control,Control de cambios de componentes,5,1,4.2
+Monitores fisiológicos con alarmas,MHX,Process control,Control del proceso,5,4,4.2
+Monitores fisiológicos con alarmas,MHX,Software Design Change,Cambio en el diseño del software,4,4,3.36
+Monitores fisiológicos con alarmas,MHX,Use error,Error de uso,4,1,3.36
+Monitores fisiológicos con alarmas,MHX,Software Manufacturing/Software Deployment,Producción o implementación del software,3,3,2.52
+Monitores fisiológicos con alarmas,MHX,Nonconforming Material/Component,Material o componente no conforme,2,2,1.68
+Monitores fisiológicos con alarmas,MHX,Software change control,Control de cambios del software,2,2,1.68
+Monitores fisiológicos con alarmas,MHX,Component design/selection,Diseño o selección de componentes,1,1,0.84
+Monitores fisiológicos con alarmas,MHX,Process design,Diseño del proceso,1,1,0.84
+Ventiladores de uso institucional,CBK,Device Design,Diseño del dispositivo,28,16,20.0
+Ventiladores de uso institucional,CBK,Software design,Diseño del software,26,7,18.57
+Ventiladores de uso institucional,CBK,Under Investigation by firm,En investigación por la empresa,22,11,15.71
+Ventiladores de uso institucional,CBK,Reprocessing Controls,Controles de reprocesamiento,16,1,11.43
+Ventiladores de uso institucional,CBK,Nonconforming Material/Component,Material o componente no conforme,15,7,10.71
+Ventiladores de uso institucional,CBK,Process control,Control del proceso,12,9,8.57
+Ventiladores de uso institucional,CBK,Software in the Use Environment,Software en el entorno de uso,4,3,2.86
+Ventiladores de uso institucional,CBK,Process design,Diseño del proceso,3,1,2.14
+Ventiladores de uso institucional,CBK,Error in labeling,Error en el etiquetado,2,1,1.43
+Ventiladores de uso institucional,CBK,Mixed-up of materials/components,Confusión de materiales o componentes,2,1,1.43
+Ventiladores de uso institucional,CBK,Other,Otra causa,2,1,1.43
+Ventiladores de uso institucional,CBK,Component change control,Control de cambios de componentes,1,1,0.71
+Ventiladores de uso institucional,CBK,Component design/selection,Diseño o selección de componentes,1,1,0.71
+Ventiladores de uso institucional,CBK,Employee error,Error del personal,1,1,0.71
+Ventiladores de uso institucional,CBK,Equipment maintenance,Mantenimiento del equipo,1,1,0.71
+Ventiladores de uso institucional,CBK,Labeling design,Diseño del etiquetado,1,1,0.71
+Ventiladores de uso institucional,CBK,Packaging change control,Control de cambios del embalaje,1,1,0.71
+Ventiladores de uso institucional,CBK,Software Design Change,Cambio en el diseño del software,1,1,0.71
+Ventiladores de uso institucional,CBK,Software change control,Control de cambios del software,1,1,0.71

@@ -1,0 +1,11 @@
+﻿categoria,product_code,estado_original,estado,recalls
+Bombas de infusión,FRN,Completed,Acciones completadas,2
+Bombas de infusión,FRN,"Open, Classified","Abierto, clasificado",137
+Bombas de infusión,FRN,Terminated,Terminado por la FDA,71
+Desfibriladores externos automáticos,MKJ,"Open, Classified","Abierto, clasificado",50
+Desfibriladores externos automáticos,MKJ,Terminated,Terminado por la FDA,41
+Monitores fisiológicos con alarmas,MHX,"Open, Classified","Abierto, clasificado",104
+Monitores fisiológicos con alarmas,MHX,Terminated,Terminado por la FDA,15
+Ventiladores de uso institucional,CBK,Completed,Acciones completadas,3
+Ventiladores de uso institucional,CBK,"Open, Classified","Abierto, clasificado",87
+Ventiladores de uso institucional,CBK,Terminated,Terminado por la FDA,50

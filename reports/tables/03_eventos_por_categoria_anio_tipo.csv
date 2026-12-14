@@ -1,0 +1,131 @@
+﻿categoria,product_code,anio,tipo_evento,cantidad_reportes,porcentaje_categoria_anio
+Bombas de infusión,FRN,2018,Mal funcionamiento,11507,69.36
+Bombas de infusión,FRN,2018,Lesión,4865,29.32
+Bombas de infusión,FRN,2018,Muerte,210,1.27
+Bombas de infusión,FRN,2018,Sin informar,9,0.05
+Bombas de infusión,FRN,2019,Mal funcionamiento,13790,87.0
+Bombas de infusión,FRN,2019,Lesión,1977,12.47
+Bombas de infusión,FRN,2019,Muerte,62,0.39
+Bombas de infusión,FRN,2019,Sin informar,21,0.13
+Bombas de infusión,FRN,2020,Mal funcionamiento,92327,98.03
+Bombas de infusión,FRN,2020,Lesión,1790,1.9
+Bombas de infusión,FRN,2020,Muerte,62,0.07
+Bombas de infusión,FRN,2020,Sin informar,7,0.01
+Bombas de infusión,FRN,2021,Mal funcionamiento,198071,99.36
+Bombas de infusión,FRN,2021,Lesión,1190,0.6
+Bombas de infusión,FRN,2021,Muerte,69,0.03
+Bombas de infusión,FRN,2021,Sin informar,11,0.01
+Bombas de infusión,FRN,2021,Sin respuesta,1,0.0
+Bombas de infusión,FRN,2022,Mal funcionamiento,887033,99.89
+Bombas de infusión,FRN,2022,Lesión,889,0.1
+Bombas de infusión,FRN,2022,Muerte,84,0.01
+Bombas de infusión,FRN,2022,Sin informar,13,0.0
+Bombas de infusión,FRN,2022,Sin respuesta,1,0.0
+Bombas de infusión,FRN,2023,Mal funcionamiento,164981,99.48
+Bombas de infusión,FRN,2023,Lesión,737,0.44
+Bombas de infusión,FRN,2023,Muerte,92,0.06
+Bombas de infusión,FRN,2023,Otro,20,0.01
+Bombas de infusión,FRN,2023,Sin informar,7,0.0
+Bombas de infusión,FRN,2023,Sin respuesta,1,0.0
+Bombas de infusión,FRN,2024,Mal funcionamiento,56898,98.56
+Bombas de infusión,FRN,2024,Lesión,712,1.23
+Bombas de infusión,FRN,2024,Muerte,113,0.2
+Bombas de infusión,FRN,2024,Otro,8,0.01
+Bombas de infusión,FRN,2025,Mal funcionamiento,52659,98.45
+Bombas de infusión,FRN,2025,Lesión,702,1.31
+Bombas de infusión,FRN,2025,Muerte,102,0.19
+Bombas de infusión,FRN,2025,Otro,23,0.04
+Ventiladores de uso institucional,CBK,2018,Mal funcionamiento,9303,94.46
+Ventiladores de uso institucional,CBK,2018,Lesión,458,4.65
+Ventiladores de uso institucional,CBK,2018,Muerte,86,0.87
+Ventiladores de uso institucional,CBK,2018,Sin informar,2,0.02
+Ventiladores de uso institucional,CBK,2019,Mal funcionamiento,8269,90.87
+Ventiladores de uso institucional,CBK,2019,Lesión,745,8.19
+Ventiladores de uso institucional,CBK,2019,Muerte,81,0.89
+Ventiladores de uso institucional,CBK,2019,Sin informar,5,0.05
+Ventiladores de uso institucional,CBK,2020,Mal funcionamiento,10540,94.99
+Ventiladores de uso institucional,CBK,2020,Lesión,475,4.28
+Ventiladores de uso institucional,CBK,2020,Muerte,77,0.69
+Ventiladores de uso institucional,CBK,2020,Sin informar,4,0.04
+Ventiladores de uso institucional,CBK,2021,Mal funcionamiento,12459,93.52
+Ventiladores de uso institucional,CBK,2021,Lesión,726,5.45
+Ventiladores de uso institucional,CBK,2021,Muerte,133,1.0
+Ventiladores de uso institucional,CBK,2021,Sin informar,2,0.02
+Ventiladores de uso institucional,CBK,2021,Sin respuesta,2,0.02
+Ventiladores de uso institucional,CBK,2022,Mal funcionamiento,15198,95.14
+Ventiladores de uso institucional,CBK,2022,Lesión,650,4.07
+Ventiladores de uso institucional,CBK,2022,Muerte,124,0.78
+Ventiladores de uso institucional,CBK,2022,Sin informar,2,0.01
+Ventiladores de uso institucional,CBK,2023,Mal funcionamiento,24162,96.93
+Ventiladores de uso institucional,CBK,2023,Lesión,633,2.54
+Ventiladores de uso institucional,CBK,2023,Muerte,132,0.53
+Ventiladores de uso institucional,CBK,2023,Sin informar,1,0.0
+Ventiladores de uso institucional,CBK,2024,Mal funcionamiento,19348,95.14
+Ventiladores de uso institucional,CBK,2024,Lesión,821,4.04
+Ventiladores de uso institucional,CBK,2024,Muerte,165,0.81
+Ventiladores de uso institucional,CBK,2024,Otro,2,0.01
+Ventiladores de uso institucional,CBK,2025,Mal funcionamiento,13834,97.43
+Ventiladores de uso institucional,CBK,2025,Lesión,274,1.93
+Ventiladores de uso institucional,CBK,2025,Muerte,89,0.63
+Ventiladores de uso institucional,CBK,2025,Otro,2,0.01
+Desfibriladores externos automáticos,MKJ,2018,Mal funcionamiento,16296,98.22
+Desfibriladores externos automáticos,MKJ,2018,Muerte,193,1.16
+Desfibriladores externos automáticos,MKJ,2018,Lesión,102,0.61
+Desfibriladores externos automáticos,MKJ,2019,Mal funcionamiento,16489,97.79
+Desfibriladores externos automáticos,MKJ,2019,Muerte,198,1.17
+Desfibriladores externos automáticos,MKJ,2019,Lesión,174,1.03
+Desfibriladores externos automáticos,MKJ,2020,Mal funcionamiento,15875,98.01
+Desfibriladores externos automáticos,MKJ,2020,Muerte,163,1.01
+Desfibriladores externos automáticos,MKJ,2020,Lesión,157,0.97
+Desfibriladores externos automáticos,MKJ,2020,Sin informar,2,0.01
+Desfibriladores externos automáticos,MKJ,2021,Mal funcionamiento,16047,98.45
+Desfibriladores externos automáticos,MKJ,2021,Lesión,132,0.81
+Desfibriladores externos automáticos,MKJ,2021,Muerte,119,0.73
+Desfibriladores externos automáticos,MKJ,2021,Sin informar,2,0.01
+Desfibriladores externos automáticos,MKJ,2022,Mal funcionamiento,14541,97.81
+Desfibriladores externos automáticos,MKJ,2022,Muerte,181,1.22
+Desfibriladores externos automáticos,MKJ,2022,Lesión,145,0.98
+Desfibriladores externos automáticos,MKJ,2023,Mal funcionamiento,13422,97.5
+Desfibriladores externos automáticos,MKJ,2023,Lesión,184,1.34
+Desfibriladores externos automáticos,MKJ,2023,Muerte,155,1.13
+Desfibriladores externos automáticos,MKJ,2023,Otro,4,0.03
+Desfibriladores externos automáticos,MKJ,2023,Sin informar,1,0.01
+Desfibriladores externos automáticos,MKJ,2024,Mal funcionamiento,14696,97.24
+Desfibriladores externos automáticos,MKJ,2024,Lesión,232,1.54
+Desfibriladores externos automáticos,MKJ,2024,Muerte,184,1.22
+Desfibriladores externos automáticos,MKJ,2024,Otro,1,0.01
+Desfibriladores externos automáticos,MKJ,2025,Mal funcionamiento,13151,97.62
+Desfibriladores externos automáticos,MKJ,2025,Lesión,196,1.45
+Desfibriladores externos automáticos,MKJ,2025,Muerte,123,0.91
+Desfibriladores externos automáticos,MKJ,2025,Otro,2,0.01
+Monitores fisiológicos con alarmas,MHX,2018,Mal funcionamiento,1958,90.77
+Monitores fisiológicos con alarmas,MHX,2018,Lesión,100,4.64
+Monitores fisiológicos con alarmas,MHX,2018,Muerte,98,4.54
+Monitores fisiológicos con alarmas,MHX,2018,Sin informar,1,0.05
+Monitores fisiológicos con alarmas,MHX,2019,Mal funcionamiento,1291,88.3
+Monitores fisiológicos con alarmas,MHX,2019,Muerte,84,5.75
+Monitores fisiológicos con alarmas,MHX,2019,Lesión,84,5.75
+Monitores fisiológicos con alarmas,MHX,2019,Sin informar,3,0.21
+Monitores fisiológicos con alarmas,MHX,2020,Mal funcionamiento,1492,87.05
+Monitores fisiológicos con alarmas,MHX,2020,Lesión,135,7.88
+Monitores fisiológicos con alarmas,MHX,2020,Muerte,85,4.96
+Monitores fisiológicos con alarmas,MHX,2020,Sin informar,2,0.12
+Monitores fisiológicos con alarmas,MHX,2021,Mal funcionamiento,2169,89.52
+Monitores fisiológicos con alarmas,MHX,2021,Lesión,166,6.85
+Monitores fisiológicos con alarmas,MHX,2021,Muerte,83,3.43
+Monitores fisiológicos con alarmas,MHX,2021,Sin informar,5,0.21
+Monitores fisiológicos con alarmas,MHX,2022,Mal funcionamiento,1174,79.86
+Monitores fisiológicos con alarmas,MHX,2022,Lesión,181,12.31
+Monitores fisiológicos con alarmas,MHX,2022,Muerte,115,7.82
+Monitores fisiológicos con alarmas,MHX,2023,Mal funcionamiento,1718,76.22
+Monitores fisiológicos con alarmas,MHX,2023,Lesión,448,19.88
+Monitores fisiológicos con alarmas,MHX,2023,Muerte,86,3.82
+Monitores fisiológicos con alarmas,MHX,2023,Sin respuesta,1,0.04
+Monitores fisiológicos con alarmas,MHX,2023,Otro,1,0.04
+Monitores fisiológicos con alarmas,MHX,2024,Mal funcionamiento,2164,76.9
+Monitores fisiológicos con alarmas,MHX,2024,Lesión,574,20.4
+Monitores fisiológicos con alarmas,MHX,2024,Muerte,74,2.63
+Monitores fisiológicos con alarmas,MHX,2024,Otro,2,0.07
+Monitores fisiológicos con alarmas,MHX,2025,Mal funcionamiento,2981,78.18
+Monitores fisiológicos con alarmas,MHX,2025,Lesión,730,19.15
+Monitores fisiológicos con alarmas,MHX,2025,Muerte,102,2.68
