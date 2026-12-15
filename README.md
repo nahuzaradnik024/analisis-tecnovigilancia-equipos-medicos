@@ -1,60 +1,70 @@
-# Análisis de tecnovigilancia de equipos médicos
+# Análisis de tecnovigilancia de dispositivos médicos
 
-En este proyecto final analizo qué problemas, causas documentadas y tipos de eventos aparecen en los registros regulatorios de cuatro categorías de dispositivos médicos hospitalarios. Uso datos públicos de openFDA para describir señales de tecnovigilancia desde la perspectiva de la ingeniería biomédica.
+## Qué analizo
 
-## Objetivo
+Analizo qué problemas y eventos aparecen en registros regulatorios de la FDA para cuatro categorías de dispositivos médicos entre 2018 y 2025:
 
-Busco responder qué problemas y eventos aparecen en los registros de retiro o corrección y en los reportes de eventos adversos entre 2018 y 2025, cómo se distribuyen entre las categorías elegidas y qué información queda documentada sobre su estado regulatorio. La terminación regulatoria es un contexto de la base: no representa reparación ni retorno a servicio de un equipo.
+- Bombas de infusión (`FRN`)
+- Ventiladores de uso institucional (`CBK`)
+- Desfibriladores externos automáticos (`MKJ`)
+- Monitores fisiológicos con alarmas (`MHX`)
 
-La definición completa del problema y las preguntas de análisis está en [docs/01_alcance_y_preguntas.md](docs/01_alcance_y_preguntas.md).
+Uso dos fuentes de openFDA: recalls y reportes de eventos adversos.
 
-## Estado actual
+## Pregunta central
 
-🟡 **Análisis en curso.** El [notebook](notebooks/01_recalls_inicial.ipynb) responde las preguntas de volumen, causas, tipos de eventos, indicador de problema y estado documentado. La [auditoría metodológica](docs/08_auditoria_metodologica.md) fija los límites: no mido reparación, disponibilidad ni riesgo real. Quedan la lectura integrada, el dashboard y la comunicación final.
+**¿Qué problemas y eventos aparecen en los registros regulatorios y cómo se distribuyen por categoría y año?**
 
-## Estructura del repositorio
+El análisis es descriptivo. No mide reparación, disponibilidad hospitalaria, tasa real de fallas ni riesgo clínico.
+
+## Qué contiene
+
+- 560 registros de producto en recalls.
+- 294 eventos regulatorios distintos.
+- Reportes adversos consultados como conteos agregados.
+- Causas, tipos de eventos, estados y cobertura de fechas.
+
+## Estructura
 
 ```text
-├── data/
-│   ├── codigos_producto.csv  # Configuración de las categorías analizadas
-│   ├── raw/                  # Descargas originales; no se modifican ni versionan
-│   └── processed/            # Tablas limpias y agregadas; no se versionan
-├── docs/                     # Alcance, decisiones, calidad y bitácora
-├── notebooks/                # Análisis reproducible
-├── reports/                  # Figuras, tablas finales y presentación
-└── src/                      # Extracción y funciones reutilizables
+data/       configuración y datos locales
+docs/       alcance, decisiones y controles
+notebooks/  análisis reproducible
+reports/    tablas finales y figuras
+src/        extracción, auditoría y preparación
 ```
 
-## Cómo estoy aplicando ingeniería de software
+## Cómo reproducirlo
 
-Organizo el análisis como un producto de datos pequeño y reproducible: separo configuración, código, datos originales, datos procesados y documentación; valido entradas antes de analizar; guardo metadatos de cada extracción; y uso Git para conservar la historia de decisiones y cambios. El detalle está en [docs/06_arquitectura_del_proyecto.md](docs/06_arquitectura_del_proyecto.md).
+Desde la raíz del proyecto:
 
-## Hoja de ruta
+```powershell
+python -m pip install -r requirements.txt
+python src/validar_calidad.py
+python src/auditar_analisis.py
+python src/preparar_tablas_finales.py
+```
 
-1. 🟢 Validar la API y los campos reales con una muestra pequeña.
-2. 🟢 Seleccionar códigos de producto y fijar el período.
-3. 🟢 Extraer recalls individuales y eventos agregados, junto con sus metadatos.
-4. 🟢 Documentar calidad, diccionario de datos y regla de deduplicación.
-5. 🟡 Calcular indicadores, visualizar y redactar hallazgos sobre problemas y eventos con sus limitaciones.
-6. ⚪ Preparar dashboard, presentación y documentación final.
-
-La bitácora con entregables y decisiones está en [docs/02_hoja_de_ruta.md](docs/02_hoja_de_ruta.md).
-
-## Fuentes
-
-- [openFDA Device Recalls](https://open.fda.gov/apis/device/recall/)
-- [openFDA Device Adverse Events (MAUDE)](https://open.fda.gov/apis/device/event/)
-
-Los resultados son exploratorios. Los eventos son reportes y no prueban causalidad; además, no cuento con el número de equipos instalados o usos por equipo para calcular tasas reales de falla.
-
-## Ejecución de la extracción
-
-Con Python 3.12 o superior:
+Para volver a consultar la API:
 
 ```powershell
 python src/extraer_openfda.py
 ```
 
-El script descarga recalls individuales y consulta eventos como tablas agregadas por año y tipo, usando los códigos de `data/codigos_producto.csv`. Los resultados se guardan localmente en `data/raw/` y `data/processed/`; esos archivos están excluidos de Git porque se pueden reproducir con el código y no conviene versionar datos descargados.
+El notebook principal es [notebooks/01_recalls_inicial.ipynb](notebooks/01_recalls_inicial.ipynb). La vista HTML queda como salida local.
 
-Los resultados y los controles de la primera extracción están en [docs/05_extraccion_inicial.md](docs/05_extraccion_inicial.md).
+## Tablas para Tableau
+
+Las seis tablas listas para visualizar están en [reports/tables](reports/tables). La guía está en [docs/09_tablas_finales.md](docs/09_tablas_finales.md).
+
+## Límites importantes
+
+- Son registros regulatorios y reportes pasivos, no un censo de equipos.
+- No hay denominador de equipos instalados ni de pacientes expuestos.
+- Un reporte puede incluir más de un dispositivo.
+- Los datos son de Estados Unidos.
+- La terminación de un recall es regulatoria; no es una fecha de reparación hospitalaria.
+
+## Estado
+
+La etapa de Visual Studio Code está cerrada: alcance, extracción, auditoría, notebook y tablas finales están listos. El siguiente paso es construir el dashboard en Tableau Public.

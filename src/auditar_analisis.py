@@ -12,6 +12,7 @@ def exigir(condicion, mensaje):
 
 
 def auditar(root=ROOT):
+    # Leo las tablas procesadas y la configuración que define el recorte.
     carpeta = root / 'data' / 'processed'
     r = pd.read_csv(carpeta / 'recalls_2018_2025.csv', dtype=str, keep_default_na=False)
     e = pd.read_csv(carpeta / 'eventos_por_anio_tipo_2018_2025.csv', keep_default_na=False)
@@ -21,6 +22,7 @@ def auditar(root=ROOT):
     fecha_corte = pd.Timestamp(meta['fecha_extraccion_utc']).tz_localize(None).normalize()
     inicio = pd.to_datetime(r.event_date_initiated, format='%Y-%m-%d', errors='raise')
     cierre = pd.to_datetime(r.event_date_terminated.replace('', None), format='%Y-%m-%d', errors='raise')
+    # Controlo la unidad de análisis y la coherencia de las fechas y estados.
     exigir(r.product_res_number.ne('').all() and r.product_res_number.is_unique, 'Clave de producto inválida')
     exigir(inicio.between('2018-01-01', '2025-12-31').all(), 'Inicio fuera del recorte')
     exigir(((cierre >= inicio) | cierre.isna()).all(), 'Duración negativa')
@@ -29,6 +31,7 @@ def auditar(root=ROOT):
     exigir(r.recall_status.eq('Terminated').eq(cierre.notna()).all(), 'Estado y fecha discordantes')
     codigos = set(config.product_code)
     categorias = config.set_index('product_code').categoria
+    # Verifico que ninguna tabla mezcle códigos o categorías.
     for tabla in (r, e, p):
         exigir(set(tabla.product_code) == codigos, 'Códigos incompletos o inesperados')
         exigir(tabla.categoria.eq(tabla.product_code.map(categorias)).all(), 'Categoría no coincide con código')
@@ -42,6 +45,7 @@ def auditar(root=ROOT):
     totales_e = e.groupby('product_code').cantidad_reportes.sum().sort_index()
     totales_p = p.groupby('product_code').cantidad_reportes.sum().sort_index()
     exigir(totales_e.equals(totales_p), 'Los dos agregados de eventos no concilian')
+    # Comparo los campos usados con la respuesta cruda para detectar cambios.
     originales = [json.loads(linea)['registro'] for linea in (root / 'data' / 'raw' / 'recalls_2018_2025.jsonl').read_text(encoding='utf8').splitlines()]
     indice = {fila['product_res_number']: fila for fila in originales}
     exigir(len(indice) == len(originales) == len(r), 'Filas originales y procesadas no concilian')

@@ -32,6 +32,7 @@ LIMITE = 1_000
 
 def consultar(endpoint: str, parametros: dict[str, str | int]) -> dict:
     """Consulta un endpoint de openFDA y devuelve su JSON."""
+    # Centralizo la consulta para mantener el mismo timeout y formato.
     url = f"{BASE_URL}{endpoint}?{urlencode(parametros)}"
     with urlopen(url, timeout=60) as respuesta:
         return json.load(respuesta)
@@ -52,6 +53,7 @@ def obtener_recalls(codigo: str) -> list[dict]:
     registros: list[dict] = []
     skip = 0
 
+    # Uso paginación porque la API limita la cantidad de filas por respuesta.
     while True:
         respuesta = consultar(
             "/device/recall.json",
@@ -96,6 +98,7 @@ def extraer_recalls(codigos: list[dict[str, str]]) -> dict[str, int]:
     ]
     resumen: dict[str, int] = {}
 
+    # Conservo JSONL crudo y CSV analítico en paralelo.
     with raw_path.open("w", encoding="utf-8") as raw, csv_path.open(
         "w", encoding="utf-8", newline=""
     ) as salida:
@@ -156,6 +159,7 @@ def extraer_eventos_agregados(codigos: list[dict[str, str]]) -> tuple[int, int]:
     filas_tipo = 0
     filas_problema = 0
 
+    # Para eventos uso conteos agregados: no descargo millones de reportes.
     with tipos_path.open("w", encoding="utf-8", newline="") as tipos, indicadores_path.open(
         "w", encoding="utf-8", newline=""
         ) as indicadores:
@@ -212,6 +216,7 @@ def extraer_eventos_agregados(codigos: list[dict[str, str]]) -> tuple[int, int]:
 
 def consolidar_eventos(codigos: list[dict[str, str]]) -> tuple[int, int]:
     """Une las salidas por código sin realizar nuevas consultas a la API."""
+    # Combino las salidas por código sin volver a consultar la API.
     destinos = {
         "tipos": PROCESSED_DIR / f"eventos_por_anio_tipo_{DESDE}_{HASTA}.csv",
         "indicadores": PROCESSED_DIR / f"indicador_problema_producto_{DESDE}_{HASTA}.csv",
