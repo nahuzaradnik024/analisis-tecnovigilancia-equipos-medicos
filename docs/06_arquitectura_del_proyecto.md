@@ -20,7 +20,7 @@ docs/alcance y decisiones ─┘                                  │
 | `data/raw/` | Preservo las respuestas originales sin modificarlas para poder auditar la extracción. |
 | `data/processed/` | Guardo tablas limpias y agregadas listas para analizar. |
 | `notebooks/` | Explico cálculos, controles y visualizaciones de manera reproducible. |
-| `docs/` | Registro alcance, decisiones, fuentes, controles de calidad y limitaciones. |
+| `docs/` | Registro de alcance, decisiones, fuentes, controles de calidad y limitaciones. El material exploratorio ajeno al foco FDA queda en `docs/anexos/`. |
 | `reports/` | Dejo los gráficos, dashboard y presentación destinados a comunicar resultados. |
 
 ## Principios que ya aplico

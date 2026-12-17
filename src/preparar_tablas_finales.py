@@ -26,6 +26,21 @@ def preparar() -> dict[str, int]:
     recalls['causa_es'] = traducir(recalls['root_cause_description'], CAUSAS)
     recalls['con_fecha_terminacion'] = recalls['event_date_terminated'].ne('')
 
+    # Tabla 0: ficha de alcance para que los filtros y las unidades viajen con los resultados.
+    ficha = pd.DataFrame([
+        {'campo': 'fuente_recalls', 'valor': 'openFDA Device Recall'},
+        {'campo': 'fuente_eventos', 'valor': 'openFDA Device Adverse Events (MAUDE)'},
+        {'campo': 'periodo_recalls', 'valor': '2018-01-01 a 2025-12-31 (fecha de inicio)'},
+        {'campo': 'periodo_eventos', 'valor': '2018-01-01 a 2025-12-31 (fecha de recepción)'},
+        {'campo': 'codigos_producto', 'valor': 'FRN, CBK, MKJ, MHX'},
+        {'campo': 'unidad_recall', 'valor': 'Registro de producto: product_res_number'},
+        {'campo': 'unidad_evento', 'valor': 'Conteo agregado por código, año y tipo; no son pacientes únicos'},
+        {'campo': 'registros_producto', 'valor': str(recalls['product_res_number'].nunique())},
+        {'campo': 'eventos_regulatorios', 'valor': str(recalls['res_event_number'].nunique())},
+        {'campo': 'recalls_con_fecha_terminacion', 'valor': str(recalls['con_fecha_terminacion'].sum())},
+    ])
+    guardar(ficha, '00_ficha_recorte_fda.csv')
+
     # Tabla 1: evolución de recalls y eventos regulatorios.
     por_anio = (recalls.groupby(['categoria_es', 'product_code', 'anio'], as_index=False)
         .agg(recalls=('product_res_number', 'nunique'), eventos_regulatorios=('res_event_number', 'nunique'))
@@ -77,6 +92,20 @@ def preparar() -> dict[str, int]:
     resumen = resumen_recalls.merge(resumen_eventos, on=['categoria', 'product_code'], how='left')
     guardar(resumen.round({'cobertura_terminacion_pct': 2}), '06_resumen_por_categoria.csv')
 
+    # Tabla 7: perfil compacto para lectura ejecutiva, sin convertir conteos MAUDE en tasas.
+    causas_top = (causas.sort_values(['categoria', 'recalls', 'causa_es'], ascending=[True, False, True])
+        .drop_duplicates('categoria')
+        [['categoria', 'causa_es', 'recalls', 'porcentaje_categoria']]
+        .rename(columns={
+            'causa_es': 'causa_mas_frecuente_documentada',
+            'recalls': 'recalls_con_esa_causa',
+            'porcentaje_categoria': 'porcentaje_de_recalls_categoria',
+        }))
+    perfil = (resumen.merge(causas_top, on='categoria', how='left')
+        .sort_values('recalls', ascending=False))
+    guardar(perfil.round({'cobertura_terminacion_pct': 2, 'porcentaje_de_recalls_categoria': 2}),
+            '07_perfil_categoria_fda.csv')
+
     return {
         '01_recalls_por_categoria_anio.csv': len(por_anio),
         '02_causas_recalls.csv': len(causas),
@@ -84,6 +113,8 @@ def preparar() -> dict[str, int]:
         '04_indicador_problema_producto.csv': len(indicador_final),
         '05_estados_recalls.csv': len(estados),
         '06_resumen_por_categoria.csv': len(resumen),
+        '00_ficha_recorte_fda.csv': len(ficha),
+        '07_perfil_categoria_fda.csv': len(perfil),
     }
 
 

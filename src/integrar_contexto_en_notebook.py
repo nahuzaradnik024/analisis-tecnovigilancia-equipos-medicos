@@ -28,8 +28,8 @@ Esta sección agrega contexto hospitalario al análisis de la FDA. No vincula un
 Para evitar problemas de cobertura, en la comparación anual uso los meses desde el 15/07/2020 con al menos 45 jurisdicciones reportando. PBA se presenta como referencia descriptiva: sus días-cama disponibles y la ocupación calculada no son idénticos a las camas reportadas por HHS.
 """),
         celda("code", """# Cargo las tablas contextuales que también quedan listas para Tableau.
-RUTA_HOSPITALES = ROOT / 'reports' / 'tables' / '07_hospitales_eeuu_mensual.csv'
-RUTA_COMPARACION = ROOT / 'reports' / 'tables' / '08_comparacion_fda_pba_eeuu.csv'
+RUTA_HOSPITALES = ROOT / 'reports' / 'tables' / 'anexos_contexto' / 'hospitales_eeuu_mensual.csv'
+RUTA_COMPARACION = ROOT / 'reports' / 'tables' / 'anexos_contexto' / 'comparacion_fda_pba_eeuu.csv'
 hospitales = pd.read_csv(RUTA_HOSPITALES, parse_dates=['fecha_inicio'])
 comparacion = pd.read_csv(RUTA_COMPARACION)
 hospitales.head()

@@ -1,42 +1,61 @@
-# Análisis de tecnovigilancia de dispositivos médicos
+# Tecnovigilancia de dispositivos médicos: análisis de señales regulatorias FDA
 
-## Qué analizo
+En este proyecto analizo recalls y reportes MAUDE de cuatro categorías de dispositivos de uso hospitalario en Estados Unidos (2018–2025). Mi objetivo fue transformar registros regulatorios dispersos en un análisis trazable y útil para tecnovigilancia, aplicando criterios de análisis de datos e ingeniería biomédica.
 
-Analizo qué problemas y eventos aparecen en registros regulatorios de la FDA para cuatro categorías de dispositivos médicos entre 2018 y 2025:
+## Objetivo
 
-- Bombas de infusión (`FRN`)
-- Ventiladores de uso institucional (`CBK`)
-- Desfibriladores externos automáticos (`MKJ`)
-- Monitores fisiológicos con alarmas (`MHX`)
+**¿Qué patrones aparecen en los recalls y reportes agregados de eventos adversos de bombas de infusión, ventiladores, desfibriladores y monitores fisiológicos?**
 
-Uso dos fuentes de openFDA: recalls y reportes de eventos adversos.
+| Fuente | Unidad analizada | Aporta al análisis |
+|---|---|---|
+| openFDA Device Recall | Registro de producto (`product_res_number`) | Evolución, causas documentadas, estado y cobertura de terminación |
+| openFDA Device Adverse Events / MAUDE | Conteo agregado por código, año y tipo de evento | Perfil de eventos e indicador declarado de problema |
 
-## Pregunta central
+## Qué encontré
 
-**¿Qué problemas y eventos aparecen en los registros regulatorios y cómo se distribuyen por categoría y año?**
+- Encontré **560 registros de producto** asociados a **294 eventos regulatorios**. Como un evento puede incluir varios productos, separé ambas medidas y no las traté como equipos físicos ni como campañas independientes.
+- Las **bombas de infusión** concentran 210 registros. Su causa más frecuente figura como “en investigación por la empresa”, así que la presento como incertidumbre documentada y no como diagnóstico técnico.
+- En **monitores fisiológicos**, la causa documentada más frecuente es diseño del software (57 de 119 registros). Solo 15 tienen fecha de terminación, por lo que no generalizo una duración regulatoria para esa categoría.
+- Para MAUDE trabajo con señales de notificación, no con tasas de falla: faltan datos de parque instalado, horas de uso y pacientes expuestos.
 
-El análisis es descriptivo. No mide reparación, disponibilidad hospitalaria, tasa real de fallas ni riesgo clínico.
+![Evolución de recalls y eventos regulatorios por categoría](reports/figures/presentacion_01_recalls_eventos.png)
 
-## Qué contiene
+## Decisiones de análisis
 
-- 560 registros de producto en recalls.
-- 294 eventos regulatorios distintos.
-- Reportes adversos consultados como conteos agregados.
-- Causas, tipos de eventos, estados y cobertura de fechas.
+- Seleccioné cuatro códigos de producto FDA antes de revisar los resultados, para mantener un recorte consistente de dispositivos hospitalarios.
+- Separé los recalls de los reportes MAUDE: los primeros son registros regulatorios de producto; los segundos, conteos agregados de notificaciones.
+- Conservé las causas “en investigación” y “desconocida” como incertidumbre documentada. No las convertí en fallas técnicas confirmadas.
+- Dejé fuera del análisis principal los datos de camas y ocupación hospitalaria. No comparten unidad de análisis ni permiten explicar recalls o eventos; los conservo como anexo exploratorio por trazabilidad.
 
-## Estructura
+## Cómo documenté el análisis
 
-```text
-data/       configuración y datos locales
-docs/       alcance, decisiones y controles
-notebooks/  análisis reproducible
-reports/    tablas finales y figuras
-src/        extracción, auditoría y preparación
-```
+1. [Notebook de análisis](notebooks/01_recalls_inicial.ipynb): dejé los controles, las preguntas P1–P5, las visualizaciones y la síntesis.
+2. [Hallazgos FDA](docs/10_hallazgos_fda.md): resumí la evidencia y sus límites.
+3. [Alcance y filtros](docs/01_alcance_y_preguntas.md): documenté la pregunta, las fuentes, las unidades y las reglas de inclusión.
+4. [Tablas finales](docs/09_tablas_finales.md): expliqué los CSV que preparé para visualización.
+5. [Auditoría metodológica](docs/08_auditoria_metodologica.md): registré decisiones, controles y límites de interpretación.
 
-## Cómo reproducirlo
+## Datos y resultados
 
-Desde la raíz del proyecto:
+Las tablas principales están en [`reports/tables/`](reports/tables/):
+
+| Archivo | Para qué sirve |
+|---|---|
+| `00_ficha_recorte_fda.csv` | Fuentes, período, filtros, unidades y tamaño del recorte |
+| `01_recalls_por_categoria_anio.csv` | Evolución anual de registros de producto y eventos regulatorios |
+| `02_causas_recalls.csv` | Causas documentadas y peso dentro de cada categoría |
+| `03_eventos_por_categoria_anio_tipo.csv` | Perfil de tipos de evento MAUDE por año |
+| `07_perfil_categoria_fda.csv` | Resumen comparativo por categoría |
+
+Las demás tablas conservan el detalle de estados, cobertura de terminación e indicador de problema de producto. Las etiquetas visibles están en español y las columnas originales se preservan cuando aportan trazabilidad.
+
+## Hasta dónde llega este análisis
+
+El análisis describe señales regulatorias. No estima riesgo clínico, tasa de falla, disponibilidad hospitalaria ni tiempos de reparación. La fecha de terminación corresponde al cierre regulatorio de la FDA, no al retorno a servicio de un equipo.
+
+Conservé el trabajo previo sobre ocupación hospitalaria de EE. UU. y comparación con PBA como [anexo exploratorio](docs/anexos/README.md), separado de los datos, gráficos y conclusiones del proyecto FDA.
+
+## Reproducibilidad
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -45,28 +64,10 @@ python src/auditar_analisis.py
 python src/preparar_tablas_finales.py
 ```
 
-Para volver a consultar la API:
+Para renovar la extracción desde la API:
 
 ```powershell
 python src/extraer_openfda.py
 ```
 
-El notebook principal es [notebooks/01_recalls_inicial.ipynb](notebooks/01_recalls_inicial.ipynb). La vista HTML queda como salida local.
-
-## Tablas para Tableau
-
-Las tablas listas para visualizar están en [reports/tables](reports/tables). La guía de las tablas FDA está en [docs/09_tablas_finales.md](docs/09_tablas_finales.md).
-
-También se incorporó el contexto hospitalario de EE.UU. de HHS para 2020-2024. Las tablas para Tableau están en `reports/tables/07_hospitales_eeuu_mensual.csv`, `08_comparacion_fda_pba_eeuu.csv` y `09_correlaciones_exploratorias.csv`. La metodología y sus límites están en [docs/10_contexto_hospitalario_eeuu.md](docs/10_contexto_hospitalario_eeuu.md). Esta capa no vincula hospitales con dispositivos individuales ni permite afirmar causalidad.
-
-## Límites importantes
-
-- Son registros regulatorios y reportes pasivos, no un censo de equipos.
-- No hay denominador de equipos instalados ni de pacientes expuestos.
-- Un reporte puede incluir más de un dispositivo.
-- Los datos son de Estados Unidos.
-- La terminación de un recall es regulatoria; no es una fecha de reparación hospitalaria.
-
-## Estado
-
-La etapa de Visual Studio Code está cerrada: alcance, extracción, auditoría, notebook y tablas finales están listos. El siguiente paso es construir el dashboard en Tableau Public.
+No versioné las descargas porque la API cambia con el tiempo. Dejé los scripts y controles necesarios para repetir el proceso con un nuevo corte y revisar su consistencia.

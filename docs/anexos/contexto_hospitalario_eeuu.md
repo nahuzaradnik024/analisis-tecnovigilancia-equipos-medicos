@@ -22,10 +22,10 @@ Agrego un contexto de ocupación y capacidad hospitalaria de Estados Unidos para
 
 ## Archivos para Tableau
 
-- `data/processed/hhs_hospitales_eeuu_diario.csv`: serie nacional diaria.
-- `reports/tables/07_hospitales_eeuu_mensual.csv`: serie mensual con cobertura, camas, pacientes COVID y ocupación.
-- `reports/tables/08_comparacion_fda_pba_eeuu.csv`: tabla anual 2020-2024 que combina contexto EE.UU., métricas FDA y métricas PBA.
-- `reports/tables/09_correlaciones_exploratorias.csv`: asociaciones Pearson y Spearman con n=5 años.
+- `data/processed/anexos_contexto/hhs_hospitales_eeuu_diario.csv`: serie nacional diaria.
+- `reports/tables/anexos_contexto/hospitales_eeuu_mensual.csv`: serie mensual con cobertura, camas, pacientes COVID y ocupación.
+- `reports/tables/anexos_contexto/comparacion_fda_pba_eeuu.csv`: tabla anual 2020-2024 que combina contexto EE.UU., métricas FDA y métricas PBA.
+- `reports/tables/anexos_contexto/correlaciones_exploratorias.csv`: asociaciones Pearson y Spearman con n=5 años.
 
 ## Cómo presentarlo
 

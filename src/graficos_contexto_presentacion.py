@@ -9,23 +9,26 @@ import pandas as pd
 
 
 RAIZ = Path(__file__).resolve().parents[1]
-TABLAS = RAIZ / "reports" / "tables"
+TABLAS_FDA = RAIZ / "reports" / "tables"
+TABLAS_CONTEXTO = TABLAS_FDA / "anexos_contexto"
 FIGURAS = RAIZ / "reports" / "figures"
+FIGURAS_CONTEXTO = FIGURAS / "anexos_contexto"
 FIGURAS.mkdir(parents=True, exist_ok=True)
+FIGURAS_CONTEXTO.mkdir(parents=True, exist_ok=True)
 COLORES = {
     "FRN": "#0072B2", "CBK": "#D55E00", "MKJ": "#009E73", "MHX": "#CC79A7"
 }
 NOMBRES = {"FRN": "Bombas de infusión", "CBK": "Ventiladores", "MKJ": "Desfibriladores", "MHX": "Monitores"}
 
 
-def guardar(figura, nombre):
+def guardar(figura, nombre, directorio=FIGURAS):
     figura.tight_layout()
-    figura.savefig(FIGURAS / nombre, dpi=180, bbox_inches="tight")
+    figura.savefig(directorio / nombre, dpi=180, bbox_inches="tight")
     plt.close(figura)
 
 
 def grafico_recalls_eventos():
-    datos = pd.read_csv(TABLAS / "01_recalls_por_categoria_anio.csv")
+    datos = pd.read_csv(TABLAS_FDA / "01_recalls_por_categoria_anio.csv")
     figura, ejes = plt.subplots(2, 1, figsize=(11, 8), sharex=True)
     for codigo, grupo in datos.groupby("product_code"):
         ejes[0].plot(grupo.anio, grupo.recalls, marker="o", label=NOMBRES[codigo], color=COLORES[codigo])
@@ -41,7 +44,7 @@ def grafico_recalls_eventos():
 
 
 def grafico_maude():
-    datos = pd.read_csv(TABLAS / "06_resumen_por_categoria.csv").sort_values("reportes_eventos")
+    datos = pd.read_csv(TABLAS_FDA / "06_resumen_por_categoria.csv").sort_values("reportes_eventos")
     figura, eje = plt.subplots(figsize=(10, 5.5))
     barras = eje.barh(datos.categoria, datos.reportes_eventos, color=[COLORES[c] for c in datos.product_code])
     eje.set_xscale("log")
@@ -54,7 +57,7 @@ def grafico_maude():
 
 
 def grafico_hospitales():
-    datos = pd.read_csv(TABLAS / "07_hospitales_eeuu_mensual.csv", parse_dates=["fecha_inicio"])
+    datos = pd.read_csv(TABLAS_CONTEXTO / "hospitales_eeuu_mensual.csv", parse_dates=["fecha_inicio"])
     # Desde julio de 2020 la cobertura es comparable entre jurisdicciones.
     datos = datos[datos.fecha_inicio.ge("2020-07-15")].copy()
     figura, ejes = plt.subplots(2, 1, figsize=(12, 8), sharex=True)
@@ -71,11 +74,11 @@ def grafico_hospitales():
     ejes[1].legend()
     for eje in ejes:
         eje.grid(alpha=.25)
-    guardar(figura, "presentacion_03_hospitales_eeuu.png")
+    guardar(figura, "hospitales_eeuu.png", FIGURAS_CONTEXTO)
 
 
 def grafico_comparacion_pba():
-    datos = pd.read_csv(TABLAS / "08_comparacion_fda_pba_eeuu.csv")
+    datos = pd.read_csv(TABLAS_CONTEXTO / "comparacion_fda_pba_eeuu.csv")
     figura, eje = plt.subplots(figsize=(10, 5.5))
     eje.plot(datos.anio, datos.ocupacion_internacion_eeuu, marker="o", linewidth=2.5, label="EE.UU. · internación", color="#0072B2")
     eje.plot(datos.anio, datos.ocupacion_pba, marker="o", linewidth=2.5, label="PBA · ocupación calculada", color="#D55E00")
@@ -85,14 +88,14 @@ def grafico_comparacion_pba():
     eje.set_ylim(60, 80)
     eje.grid(alpha=.25)
     eje.legend()
-    guardar(figura, "presentacion_04_comparacion_eeuu_pba.png")
+    guardar(figura, "comparacion_eeuu_pba.png", FIGURAS_CONTEXTO)
 
 
 def grafico_dispositivos():
-    comparacion = pd.read_csv(TABLAS / "08_comparacion_fda_pba_eeuu.csv")
+    comparacion = pd.read_csv(TABLAS_CONTEXTO / "comparacion_fda_pba_eeuu.csv")
     hospital = comparacion[["anio", "ocupacion_internacion_eeuu"]].copy()
-    recalls = pd.read_csv(TABLAS / "01_recalls_por_categoria_anio") if False else pd.read_csv(TABLAS / "01_recalls_por_categoria_anio.csv")
-    eventos = pd.read_csv(TABLAS / "03_eventos_por_categoria_anio_tipo.csv").groupby(["anio", "product_code"], as_index=False)["cantidad_reportes"].sum()
+    recalls = pd.read_csv(TABLAS_FDA / "01_recalls_por_categoria_anio.csv")
+    eventos = pd.read_csv(TABLAS_FDA / "03_eventos_por_categoria_anio_tipo.csv").groupby(["anio", "product_code"], as_index=False)["cantidad_reportes"].sum()
     figura, ejes = plt.subplots(1, 2, figsize=(13, 5.5), sharey=True)
     for eje, codigo, titulo in zip(ejes, ["CBK", "FRN"], ["Ventiladores", "Bombas de infusión"]):
         base = hospital.merge(recalls[recalls.product_code.eq(codigo)][["anio", "recalls"]], on="anio").merge(eventos[eventos.product_code.eq(codigo)], on="anio")
@@ -106,7 +109,7 @@ def grafico_dispositivos():
     ejes[0].set_ylabel("Índice (2020 = 100)")
     ejes[1].legend(fontsize=8)
     figura.suptitle("Contexto hospitalario y tecnovigilancia — lectura exploratoria", y=1.02)
-    guardar(figura, "presentacion_05_ventiladores_bombas.png")
+    guardar(figura, "dispositivos_contexto.png", FIGURAS_CONTEXTO)
 
 
 if __name__ == "__main__":

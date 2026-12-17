@@ -1,0 +1,11 @@
+﻿campo,valor
+fuente_recalls,openFDA Device Recall
+fuente_eventos,openFDA Device Adverse Events (MAUDE)
+periodo_recalls,2018-01-01 a 2025-12-31 (fecha de inicio)
+periodo_eventos,2018-01-01 a 2025-12-31 (fecha de recepción)
+codigos_producto,"FRN, CBK, MKJ, MHX"
+unidad_recall,Registro de producto: product_res_number
+unidad_evento,"Conteo agregado por código, año y tipo; no son pacientes únicos"
+registros_producto,560
+eventos_regulatorios,294
+recalls_con_fecha_terminacion,177

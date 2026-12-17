@@ -17,8 +17,9 @@ import pandas as pd
 
 
 RAIZ = Path(__file__).resolve().parents[1]
-REPORTES = RAIZ / "reports" / "tables"
-PROCESADOS = RAIZ / "data" / "processed"
+TABLAS_FDA = RAIZ / "reports" / "tables"
+REPORTES = TABLAS_FDA / "anexos_contexto"
+PROCESADOS = RAIZ / "data" / "processed" / "anexos_contexto"
 
 ESTADOS = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR VI".split()
 INICIO = "20200101"
@@ -91,8 +92,8 @@ def resumir_eeuu(datos: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 def preparar_tabla_comparacion(mensual: pd.DataFrame) -> pd.DataFrame:
     """Une HHS con FDA y PBA como comparación descriptiva, no causal."""
-    fda_recalls = pd.read_csv(REPORTES / "01_recalls_por_categoria_anio.csv")
-    fda_eventos = pd.read_csv(REPORTES / "03_eventos_por_categoria_anio_tipo.csv")
+    fda_recalls = pd.read_csv(TABLAS_FDA / "01_recalls_por_categoria_anio.csv")
+    fda_eventos = pd.read_csv(TABLAS_FDA / "03_eventos_por_categoria_anio_tipo.csv")
     recalls = fda_recalls.groupby("anio", as_index=False).agg(recalls_total=("recalls", "sum"), recalls_ventiladores=("recalls", lambda s: int(s[fda_recalls.loc[s.index, "product_code"].eq("CBK")].sum())))
     eventos = fda_eventos.groupby("anio", as_index=False).agg(eventos_total=("cantidad_reportes", "sum"), eventos_ventiladores=("cantidad_reportes", lambda s: int(s[fda_eventos.loc[s.index, "product_code"].eq("CBK")].sum())))
     # Antes del 15/07/2020 la cobertura estatal es incompleta. Para comparar
@@ -107,7 +108,7 @@ def preparar_tabla_comparacion(mensual: pd.DataFrame) -> pd.DataFrame:
         camas_internacion_eeuu=("camas_internacion_promedio", "mean"), camas_covid_eeuu=("camas_covid_usadas_promedio", "mean"),
         pacientes_covid_eeuu=("pacientes_covid_internados_promedio", "mean"),
     )
-    pba = pd.read_csv(RAIZ / "data" / "external" / "pba_rendimiento_anual.csv")
+    pba = pd.read_csv(RAIZ / "data" / "external" / "anexos_contexto" / "pba_rendimiento_anual.csv")
     pba = pba[["anio", "dias_camas_disponible", "pacientes_dias", "ocupacion_calculada"]].rename(columns={"dias_camas_disponible": "dias_cama_disponibles_pba", "pacientes_dias": "pacientes_dia_pba", "ocupacion_calculada": "ocupacion_pba"})
     tabla = eeuu.merge(recalls, on="anio", how="left").merge(eventos, on="anio", how="left").merge(pba, on="anio", how="left")
     tabla["periodo_comparable"] = "2020-2024; EE.UU. desde 15/07/2020 y con >=45 jurisdicciones reportando"
@@ -143,10 +144,10 @@ def main() -> None:
     datos = descargar_todo()
     diario, mensual = resumir_eeuu(datos)
     diario.to_csv(PROCESADOS / "hhs_hospitales_eeuu_diario.csv", index=False)
-    mensual.to_csv(REPORTES / "07_hospitales_eeuu_mensual.csv", index=False)
+    mensual.to_csv(REPORTES / "hospitales_eeuu_mensual.csv", index=False)
     comparacion = preparar_tabla_comparacion(mensual)
-    comparacion.to_csv(REPORTES / "08_comparacion_fda_pba_eeuu.csv", index=False)
-    preparar_correlaciones(comparacion).to_csv(REPORTES / "09_correlaciones_exploratorias.csv", index=False)
+    comparacion.to_csv(REPORTES / "comparacion_fda_pba_eeuu.csv", index=False)
+    preparar_correlaciones(comparacion).to_csv(REPORTES / "correlaciones_exploratorias.csv", index=False)
     print(f"Filas estatales: {len(datos):,}; días nacionales: {len(diario):,}; meses: {len(mensual):,}")
 
 

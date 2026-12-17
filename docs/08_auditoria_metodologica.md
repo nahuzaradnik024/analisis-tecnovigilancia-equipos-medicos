@@ -59,4 +59,4 @@ Un CSV conservado es auditable localmente; repetir la consulta de una API que ca
 
 ## Próximos pasos
 
-Completar la lectura integrada, reforzar la extracción antes de una nueva descarga y preparar tablas conciliadas para Tableau. Después voy a construir el dashboard y redactar conclusiones que separen volumen reportado, problemas documentados, tipos de eventos y cobertura de información.
+La lectura integrada y las tablas conciliadas ya están organizadas para el recorte FDA. Antes de renovar una descarga, voy a reforzar la extracción con escritura temporal, reintentos acotados, respuestas agregadas originales y metadatos por consulta. El dashboard de Tableau queda como una etapa posterior de aprendizaje: deberá consumir solo las tablas FDA principales y conservar las mismas unidades, filtros y límites documentados.

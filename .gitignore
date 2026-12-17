@@ -8,7 +8,8 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
-!data/processed/hhs_hospitales_eeuu_diario.csv
+!data/processed/anexos_contexto/
+!data/processed/anexos_contexto/hhs_hospitales_eeuu_diario.csv
 reports/figures/*
 !reports/figures/.gitkeep
 !reports/figures/presentacion_*.png
