@@ -1,0 +1,8 @@
+anio,egresos,dias_camas_disponible,pacientes_dias,ocupacion_calculada,egresos_por_cama_disponible,etapa_pandemia
+2018,1113365.0,9990999.0,7369189.0,73.76,40.67,Antes de la pandemia
+2019,1193655.0,9936320.0,7426771.0,74.74,43.85,Antes de la pandemia
+2020,1062817.0,9808531.0,6653165.0,67.83,39.55,Inicio de la pandemia
+2021,1237089.0,10197215.0,7073792.0,69.37,44.28,Pandemia
+2022,1339128.0,10331380.0,7349800.0,71.14,47.31,Salida de la pandemia
+2023,1350030.0,10072250.0,7454876.0,74.01,48.92,Después de 2021
+2024,1404120.0,10093045.0,7622020.0,75.52,50.78,Después de 2021

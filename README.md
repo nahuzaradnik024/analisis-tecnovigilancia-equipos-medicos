@@ -55,7 +55,9 @@ El notebook principal es [notebooks/01_recalls_inicial.ipynb](notebooks/01_recal
 
 ## Tablas para Tableau
 
-Las seis tablas listas para visualizar están en [reports/tables](reports/tables). La guía está en [docs/09_tablas_finales.md](docs/09_tablas_finales.md).
+Las tablas listas para visualizar están en [reports/tables](reports/tables). La guía de las tablas FDA está en [docs/09_tablas_finales.md](docs/09_tablas_finales.md).
+
+También se incorporó el contexto hospitalario de EE.UU. de HHS para 2020-2024. Las tablas para Tableau están en `reports/tables/07_hospitales_eeuu_mensual.csv`, `08_comparacion_fda_pba_eeuu.csv` y `09_correlaciones_exploratorias.csv`. La metodología y sus límites están en [docs/10_contexto_hospitalario_eeuu.md](docs/10_contexto_hospitalario_eeuu.md). Esta capa no vincula hospitales con dispositivos individuales ni permite afirmar causalidad.
 
 ## Límites importantes
 

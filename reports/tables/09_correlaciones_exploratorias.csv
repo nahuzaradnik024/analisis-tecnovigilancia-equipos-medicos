@@ -1,0 +1,5 @@
+comparacion,n_anios,correlacion_pearson,correlacion_spearman,lectura
+recalls_totales_vs_ocupacion_eeuu,5,-0.018571660865431636,0.09999999999999999,"Exploratoria: n=5 años, no permite afirmar causalidad ni generalizar"
+recalls_ventiladores_vs_ocupacion_eeuu,5,0.6464640662601306,0.19999999999999998,"Exploratoria: n=5 años, no permite afirmar causalidad ni generalizar"
+eventos_ventiladores_vs_ocupacion_eeuu,5,0.6928354311790874,0.7,"Exploratoria: n=5 años, no permite afirmar causalidad ni generalizar"
+ocupacion_pba_vs_ocupacion_eeuu,5,0.8147845172403463,0.8999999999999998,"Exploratoria: n=5 años, no permite afirmar causalidad ni generalizar"
